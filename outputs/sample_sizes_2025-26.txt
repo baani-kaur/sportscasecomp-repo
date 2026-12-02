@@ -1,0 +1,22 @@
+/Users/krrishkhansili/Desktop/sports/scripts/sample_sizes.py:37: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  agg=L.groupby("player").apply(lambda x: pd.Series({k:(x.dt*x[k]).sum()/60 for k in ["clutch","lead","trail","close"]}|{"total":x.dt.sum()/60}))
+Opponent player pairs: 78079
+Shared minutes quantiles (all pairs): {0.25: 6.6, 0.5: 14.2, 0.75: 26.5, 0.9: 44.6, 0.99: 101.3}
+Pairs with >=100 shared min: 810   >=200: 141
+
+Reserves with >=500 bench min: 207
+Bench-minute splits, median across them: {'clutch': 15.0, 'lead': 243.0, 'trail': 257.0, 'close': 306.0, 'total': 809.0}
+Reserves with >=30 clutch min: 41   >=60: 5
+Top clutch-minute reserves:
+                   clutch   lead  trail  close   total
+player                                               
+Tim Hardaway Jr.   119.0  701.0  440.0  937.0  2078.0
+Quentin Grimes      98.0  521.0  492.0  817.0  1830.0
+Alex Caruso         74.0  596.0  209.0  568.0  1373.0
+Jaime Jaquez Jr.    73.0  793.0  467.0  866.0  2126.0
+Reed Sheppard       70.0  539.0  275.0  708.0  1522.0
+Bruce Brown         58.0  745.0  375.0  866.0  1986.0
+Jamal Shead         57.0  512.0  414.0  630.0  1556.0
+Tre Jones           57.0   81.0  193.0  320.0   594.0
+Jose Alvarado       55.0  382.0  541.0  525.0  1448.0
+Isaiah Collier      51.0  157.0  394.0  384.0   935.0

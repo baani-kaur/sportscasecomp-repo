@@ -1,0 +1,167 @@
+FILE nba data/2025-2026_combined_stats.csv rows 762154 cols 53
+data_set values: {'NBA 2025-2026 Regular Season': 669449, 'NBA 2026 Playoffs': 49727, 'NBA 2025 In-Season Tournament': 39414, 'NBA 2026 Play-In': 3564}
+
+Non-null share per column:
+game_id            1.000
+data_set           1.000
+date               1.000
+a1                 0.970
+a2                 0.972
+a3                 0.975
+a4                 0.977
+a5                 0.978
+h1                 0.970
+h2                 0.972
+h3                 0.975
+h4                 0.977
+h5                 0.978
+period             1.000
+away_score         1.000
+home_score         1.000
+remaining_time     1.000
+elapsed            1.000
+play_length        0.993
+play_id            1.000
+team               0.984
+event_type         1.000
+assist             0.092
+away               0.003
+home               0.003
+block              0.017
+entered            0.108
+left               0.108
+num                0.082
+opponent           0.069
+outof              0.082
+player             0.929
+points             0.390
+possession         0.003
+reason             0.071
+result             0.390
+steal              0.029
+type               0.952
+shot_distance      0.310
+original_x         0.308
+original_y         0.308
+description        1.000
+away_team          1.000
+home_team          1.000
+team_possession    0.996
+time_actual        1.000
+qualifiers1        0.352
+qualifiers2        0.107
+qualifiers3        0.013
+qualifiers4        0.000
+area               0.640
+area_detail        0.640
+official           0.094
+
+event_type counts:
+ event_type
+shot               234875
+substitution       165272
+rebound            139281
+free throw          62296
+foul                52917
+turnover            38347
+steal               22193
+timeout             14652
+block               12862
+end of period        5357
+start of period      5357
+jump ball            2474
+violation            2268
+technical foul       1445
+end of game          1323
+heave                1160
+ejection               75
+
+type (top 40):
+ type
+jump shot                152804
+defensive                 91939
+in                        82636
+out                       82636
+layup                     61634
+offensive                 51266
+personal                  48993
+1 of 2                    25700
+2 of 2                    25677
+dunk                      14421
+full                      14283
+bad pass                  13617
+lost ball                  8876
+1 of 1                     7772
+out-of-bounds              7666
+end                        6680
+hook                       6016
+start                      5357
+offensive foul             3962
+recovered                  2474
+shot clock                 1812
+technical                  1445
+traveling                  1373
+1 of 3                     1049
+2 of 3                     1049
+3 of 3                     1049
+kicked ball                 931
+defensive goaltending       661
+delay-of-game               555
+challenge                   369
+backcourt                   312
+offensive goaltending       158
+3-second-violation          132
+double dribble              106
+lane                         94
+other                        75
+8-second-violation           60
+5-second-violation           56
+palming                      55
+discontinued dribble         51
+
+GAMES 1322 date range 1/11/2026 2026-06-13
+TEAMS 30 ['ATL', 'BKN', 'BOS', 'CHA', 'CHI', 'CLE', 'DAL', 'DEN', 'DET', 'GSW', 'HOU', 'IND', 'LAC', 'LAL', 'MEM', 'MIA', 'MIL', 'MIN', 'NOP', 'NYK', 'OKC', 'ORL', 'PHI', 'PHX', 'POR', 'SAC', 'SAS', 'TOR', 'UTA', 'WAS']
+Games by data_set: {'NBA 2025 In-Season Tournament': 67, 'NBA 2025-2026 Regular Season': 1164, 'NBA 2026 Play-In': 6, 'NBA 2026 Playoffs': 85}
+Missing-lineup rows by event_type: {'substitution': 110915, 'start of period': 1}
+Games with <50% full-lineup rows: 0  games with 100%: 0
+Rows with all 10 lineup slots filled: 0.8545
+PLAYERS appearing on court 582
+
+SUBSTITUTIONS 165272 per game 125.0
+   period remaining_time team          entered                left              description
+47      1        0:06:40  HOU              NaN    Jabari Smith Jr.    SUB out: J. Smith Jr.
+48      1        0:06:40  HOU       Tari Eason                 NaN         SUB in: T. Eason
+56      1        0:06:15  OKC              NaN  Isaiah Hartenstein  SUB out: I. Hartenstein
+57      1        0:06:15  OKC  Jaylin Williams                 NaN      SUB in: J. Williams
+62      1        0:05:31  HOU              NaN      Alperen Sengun       SUB out: A. Sengun
+
+period counts: {'1': 176948, '2': 197524, '3': 186861, '4': 196201, '5': 4020, '6': 600}
+away_score null share 0.0
+home_score null share 0.0
+remaining_time null share 0.0
+elapsed null share 0.0
+possession null share 0.9969
+team_possession null share 0.0036
+
+Minutes: starters 395577, reserves 242433, reserve share 0.380
+Team-game avg total on-court player-min: 241.3
+Players with >=1 bench appearance: 498
+Mostly-bench players (bench games > start games, >=20 bench games): 267
+Bench players with >=500 bench minutes: 207
+Top bench-minute players:
+            player  starter  games  minutes  start_games
+   Keldon Johnson    False    106   2338.0          0.0
+         Naz Reid    False     86   2273.0          3.0
+ Jaime Jaquez Jr.    False     75   2126.0          1.0
+ Tim Hardaway Jr.    False     80   2078.0          6.0
+     Dylan Harper    False     87   2021.0          6.0
+      Bruce Brown    False     84   1986.0          4.0
+   Quentin Grimes    False     68   1830.0         19.0
+     Luke Kennard    False     77   1654.0         11.0
+      Jamal Shead    False     73   1556.0         16.0
+    Reed Sheppard    False     62   1522.0         26.0
+  Jordan Clarkson    False     90   1478.0          1.0
+Ronald Holland II    False     82   1468.0          5.0
+
+Final home margin: ties 0 home win rate 0.555
+Games where score ever decreases (data errors): 0
