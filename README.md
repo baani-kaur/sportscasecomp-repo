@@ -35,5 +35,56 @@ streamlit run app/app.py
 
 Full details will go here as the pipeline lands.
 
+## Player detail exports
+
+From the repo root, run `python3 scripts/splits.py` after the enriched
+`data/possessions.parquet` is ready. The raw CSV supplies opening lineups, game
+types, and lineup minutes. Use `--raw PATH` and `--possessions PATH` to override
+the default input paths. Regular-season and In-Season Tournament games are used
+by default. `--include-playoffs` adds playoff games from the possession file.
+
+| Output | How to read it |
+|---|---|
+| `outputs/matchup_split.csv` | The reserve's impact against bench-heavy (0–1 opposing starters), mixed (2–3), and starter-heavy (4–5) units. |
+| `outputs/pace_split.csv` | Fast means above the median game pace. Slow includes games at or below the median. With no supplied game pace, pace is the average of both teams' possession counts scaled to 48 minutes. |
+| `outputs/synergy.csv` | For each reserve, up to three highest-impact pairs followed by up to three lowest-impact remaining pairs. Pairs need 100 unrounded minutes together in games where the focal player came off the bench. |
+
+### Dashboard integration
+
+Read the three CSVs from the same directory and filter each on the selected
+player's exact `player` value from `player_ratings.csv`. Each file has multiple
+rows per player, so filter before rendering the detail panel.
+
+| CSV | Columns | Display order |
+|---|---|---|
+| `matchup_split.csv` | `player, split_level, poss, impact` | `bench-heavy`, `mixed`, `starter-heavy` |
+| `pace_split.csv` | `player, split_level, poss, impact` | `slow`, `fast` |
+| `synergy.csv` | `player, teammate, shared_min, impact` | Preserve CSV order. The first three rows at most are the highest-impact pairs, with any lowest-impact pairs after them. |
+
+Show `poss` for the two splits and `shared_min` for each pair. A missing row
+means no qualifying sample. For a player with no rows, show “No qualifying
+sample” in that panel.
+
+`poss` counts both offensive and defensive possessions. The enriched input
+expects `wp_start` and `wp_end` as probabilities from the possession offense's
+perspective, including the end value when possession switches. The script
+reverses the change on defense and reports 100 times the leverage-weighted
+average change. Multiply `impact` by 100 to display it as win-probability
+percentage points per 100 possessions. An empty impact cell means there was
+no positive leverage in that split. The splits measure what happened with
+the player on court and share exposure counts for context. Pair results also
+reflect the other players on court and the situations in which the coach used the pair.
+
+To populate the dashboard during development, run
+`python3 scripts/splits.py --points-preview`. This reads the organizer CSV
+directly and writes the same three schemas to the gitignored
+`data/splits_preview/` directory. Label these values **Net points per 100
+possessions (preview)** and display `impact` as written. Set the dashboard's
+detail directory to `data/splits_preview/` for development and `outputs/`
+when the enriched exports are ready. Possession boundaries in preview mode are estimated from
+consecutive play-by-play possession tags. You can pass `--possessions PATH`
+with `--points-preview` to preview from a cleaned possession table.
+
 ## AI tool disclosure
-This project uses AI assistants (Claude) for data profiling, planning, code drafting and documentation. All analysis choices were reviewed by the team.
+This project uses AI assistants (Claude and OpenAI Codex) for data profiling,
+planning, code drafting, verification, and documentation.
