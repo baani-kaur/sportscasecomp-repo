@@ -11,4 +11,5 @@ python3 scripts/build_possessions.py "$RAW" > outputs/possessions_check_2025-26.
 # python3 scripts/wp_model.py                    # -> WP model, leverage, outputs/figs/wp_calibration.png
 # python3 scripts/ratings.py                     # -> outputs/player_ratings.csv
 # python3 scripts/splits.py                      # -> outputs/matchup_split.csv, pace_split.csv, synergy.csv
+python3 scripts/preview_outputs.py                # -> outputs/preview/*.csv (app fallback until model outputs exist)
 echo "Done."

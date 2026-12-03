@@ -17,6 +17,8 @@ pip install -r requirements.txt
 streamlit run app/app.py
 ```
 
+The app reads `outputs/player_ratings.csv`, `heatmap_cells.csv`, `matchup_split.csv`, `pace_split.csv` and `synergy.csv`. Until a file exists it falls back to `outputs/preview/<same name>.csv`, built by `scripts/preview_outputs.py` (shrunk on-court net points per 100 bench possessions, no ridge or leverage yet), and the sidebar says which files are previews. Heatmap labels the app understands: margin `Down 10+, Down 6-9, Down 3-5, Within 2, Up 3-5, Up 6-9, Up 10+`; time `Q1, Q2, Q3, Q4 12-6 min, Q4 last 6 / OT`. Other labels still draw, but the situation picker then falls back to the overall lead/trail ratings.
+
 ## Repo layout
 | Path | Contents |
 |---|---|
