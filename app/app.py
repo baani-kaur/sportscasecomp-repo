@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+import streamlit.components.v1  # noqa: F401  (st.components.v1.html)
 
 sys.path.insert(0, str(Path(__file__).parent))  # so `import theme` works however the app is started
 import theme  # noqa: E402
@@ -155,10 +156,8 @@ with tab_map:
             customdata=d[["player", "team", "bench_min", "big_moment_share", "recommendation"]],
             marker=dict(size=DOT(d["big_moment_share"]), color=QUAD[q], opacity=np.where(d["confident"], 0.9, 0.45),
                         line=dict(color=QUAD["Situational"] if q == "Under 500 minutes" else PANEL, width=0.75)),
-            hovertemplate="<b>%{customdata[0]}</b> (%{customdata[1]}, " + q + ")<br>"
-                          "Ahead %{x:+.1f}, behind %{y:+.1f}<br>"
-                          "%{customdata[2]:,.0f} bench minutes, on the floor for %{customdata[3]:.0%} of big moments<br>"
-                          "%{customdata[4]}<extra></extra>",
+            hovertemplate="<b>%{customdata[0]}</b> %{customdata[1]}<br>Protecting a lead %{x:+.1f}<br>"
+                          "Chasing a comeback %{y:+.1f}<br>Bench minutes %{customdata[2]:,.0f}<extra></extra>",
             **err))
     # Label a few notable reserves so the chart reads without hovering.
     qual = view[view["quadrant"].isin(QUADRANTS)]
@@ -390,3 +389,7 @@ with tab_method:
 
 AI assistants (Anthropic's Claude, and OpenAI Codex for an early draft of the context splits) were used for data profiling, code drafting, checks and documentation. The team chose the framework, reviewed the method and results, and is responsible for every number shown.
 """)
+
+# Map hover card and hovered-dot highlight. Kept out of the page flow, so nothing on the page moves.
+with st.container(key="hoverjs"):
+    st.components.v1.html(theme.MAP_HOVER_JS, height=0)
