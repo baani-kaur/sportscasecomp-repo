@@ -2,10 +2,10 @@
 
 Run from the repo root:  streamlit run app/app.py
 
-Reads outputs/<name>.csv (the team's model outputs). Any file that isn't there yet falls back to
-outputs/preview/<name>.csv, built by scripts/preview_outputs.py from the possession table, and the
-app says so at the top.
+Everything shown is precomputed by the scripts (see run_all.sh) and read from outputs/*.csv, or
+outputs/playoffs/*.csv when "Include playoffs" is on. The app only filters and draws.
 """
+import json
 from pathlib import Path
 
 import numpy as np
@@ -17,33 +17,47 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 
 QUADRANTS = ["Two-Way Closer", "Lead Protector", "Comeback Catalyst", "Situational"]
-QUAD_COLORS = {"Two-Way Closer": "#257de0", "Lead Protector": "#f47230",
-               "Comeback Catalyst": "#00b894", "Situational": "#9c9c9c"}
+QUAD_COLORS = {"Two-Way Closer": "#257de0", "Lead Protector": "#f47230", "Comeback Catalyst": "#00b894",
+               "Situational": "#9c9c9c", "Under 500 minutes": "#c9c9c9"}
 QUAD_HELP = {
-    "Two-Way Closer": "helps both protecting a lead and chasing one",
-    "Lead Protector": "helps most when the team is ahead",
-    "Comeback Catalyst": "helps most when the team is behind",
-    "Situational": "below the average reserve in both states",
+    "Two-Way Closer": "adds win probability both when ahead and when behind",
+    "Lead Protector": "adds win probability when his team is ahead",
+    "Comeback Catalyst": "adds win probability when his team is behind",
+    "Situational": "below the average player in both states",
 }
 MARGIN_ORDER = ["Down 10+", "Down 6-9", "Down 3-5", "Within 2", "Up 3-5", "Up 6-9", "Up 10+"]
 TIME_ORDER = ["Q1", "Q2", "Q3", "Q4 12-6 min", "Q4 last 6 / OT"]
-PICKER_SHRINK = 400  # possessions of the player's overall lead/trail rating blended into a heatmap cell
-INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+UNIT_ORDER = ["starter-heavy", "mixed", "bench-heavy"]
+UNIT_HELP = {"starter-heavy": "4-5 opposing starters", "mixed": "2-3 opposing starters", "bench-heavy": "0-1 opposing starters"}
+UNIT = "win-probability points per 100 possessions"
+NO_BAR = {"displayModeBar": False}
+INK, INK2, GRID, AXIS, GOOD, BAD, RING = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#257de0", "#ec4647", "#9B1B30"
 
 st.set_page_config(page_title="Bench Deployment Map", layout="wide")
 
 
 @st.cache_data
-def load(name):
-    for path, preview in [(OUT / f"{name}.csv", False), (OUT / "preview" / f"{name}.csv", True)]:
-        if path.exists():
-            return pd.read_csv(path), preview
-    return None, True
+def load(name, playoffs):
+    return pd.read_csv((OUT / "playoffs" if playoffs else OUT) / f"{name}.csv", dtype={"game_id": str})
+
+
+@st.cache_data
+def load_json(name, playoffs=False):
+    return json.load(open((OUT / "playoffs" if playoffs else OUT) / f"{name}.json"))
+
+
+@st.cache_data
+def game_timeline(game_id):
+    p = pd.read_parquet(ROOT / "data" / "possessions.parquet", filters=[("game_id", "==", game_id)],
+                        columns=["period", "sec_left_period", "home_off", "wp_start", "leverage"])
+    elapsed = np.where(p["period"] <= 4, (p["period"] - 1) * 720, 2880 + (p["period"] - 5) * 300) + \
+        np.where(p["period"] <= 4, 720, 300) - p["sec_left_period"]
+    return pd.DataFrame({"minute": elapsed / 60, "home_wp": np.where(p["home_off"], p["wp_start"], 1 - p["wp_start"]),
+                         "leverage": p["leverage"]})
 
 
 def margin_bucket(m):
-    bins = [-np.inf, -10, -6, -3, 2, 5, 9, np.inf]
-    return MARGIN_ORDER[int(np.digitize(m, bins[1:-1], right=True))]
+    return MARGIN_ORDER[int(np.digitize(m, [-10, -6, -3, 2, 5, 9], right=True))]
 
 
 def time_bucket(min_left):
@@ -56,192 +70,299 @@ def time_bucket(min_left):
     return "Q4 12-6 min" if min_left > 6 else "Q4 last 6 / OT"
 
 
-ratings, r_prev = load("player_ratings")
-heat, h_prev = load("heatmap_cells")
-matchup, m_prev = load("matchup_split")
-pace, p_prev = load("pace_split")
-synergy, s_prev = load("synergy")
+def bar_chart(d, labels, height):
+    fig = go.Figure(go.Bar(x=d["impact"], y=labels, orientation="h", customdata=d["poss"],
+                           marker=dict(color=[GOOD if v >= 0 else BAD for v in d["impact"]]),
+                           text=[f"{v:+.1f}" for v in d["impact"]], textposition="outside", cliponaxis=False,
+                           hovertemplate="%{y}: %{x:+.1f} per 100 (%{customdata:,.0f} possessions)<extra></extra>"))
+    lim = max(d["impact"].abs().max() * 1.35, 1)
+    fig.update_layout(height=height, margin=dict(l=10, r=10, t=0, b=10), plot_bgcolor="#ffffff",
+                      xaxis=dict(range=[-lim, lim], gridcolor=GRID, zeroline=True, zerolinecolor=AXIS, color=INK2),
+                      yaxis=dict(color=INK2, autorange="reversed"), bargap=0.45)
+    return fig
 
-if ratings is None:
-    st.error("No player ratings yet. Run `python3 scripts/preview_outputs.py` (or the full pipeline) first.")
-    st.stop()
 
-# ---------------- Sidebar ----------------
+# ---------------- Sidebar filters ----------------
 st.sidebar.title("Filters")
-teams = sorted(ratings["team"].dropna().unique())
+playoffs = st.sidebar.toggle("Include playoffs", value=False,
+                             help="Off: regular season + In-Season Tournament (what the models are trained on). "
+                                  "On: play-in and playoff games are added to the ratings.")
+ratings = load("player_ratings", playoffs)
+heat, matchup, pace = load("heatmap_cells", playoffs), load("matchup_split", playoffs), load("pace_split", playoffs)
+synergy, games, game_bench = load("synergy", playoffs), load("games", playoffs), load("game_bench", playoffs)
+wp_grid = load("wp_grid", False)
+
+teams = sorted(ratings["team"].unique())
 team = st.sidebar.selectbox("Team", ["All teams"] + teams)
-max_min = int(ratings["bench_min"].max())
-min_minutes = st.sidebar.slider("Minimum bench minutes", 0, max_min, min(300, max_min), step=25)
-show_ci = st.sidebar.checkbox("Show 95% intervals", value=False)
-loaded = [("player ratings", ratings, r_prev), ("heatmap", heat, h_prev), ("matchup split", matchup, m_prev),
-          ("pace split", pace, p_prev), ("teammate pairs", synergy, s_prev)]
-preview_files = [n for n, df, f in loaded if df is not None and f]
-missing_files = [n for n, df, _ in loaded if df is None]
-if missing_files:
-    st.sidebar.info("Not built yet: " + ", ".join(missing_files) + ".")
-if preview_files:
-    st.sidebar.warning("Preview numbers for: " + ", ".join(preview_files) + ". These are shrunk on-court "
-                       "net points per 100 possessions, not yet the ridge-adjusted, leverage-weighted model.")
+g = games if team == "All teams" else games[(games["home_team"] == team) | (games["away_team"] == team)]
+game_ids = {f"{row.date}  {row.away_team} {row.away_score} at {row.home_team} {row.home_score}": row.game_id
+            for row in g.sort_values("date", ascending=False).itertuples()}
+game_label = st.sidebar.selectbox("Game", ["All games"] + list(game_ids),
+                                  help="Pick a game to see only the reserves who came off the bench in it.")
+game_id = game_ids.get(game_label)
+min_minutes = st.sidebar.slider("Minimum bench minutes", 150, 1500, 500, step=50,
+                                help="Quadrant labels need 500 bench minutes. Below that a reserve is shown in pale grey.")
+show_ci = st.sidebar.checkbox("Show 95% ranges", value=False)
 
 view = ratings[ratings["bench_min"] >= min_minutes]
 if team != "All teams":
     view = view[view["team"] == team]
+if game_id:
+    view = view[view["player"].isin(game_bench.loc[game_bench["game_id"] == game_id, "player"])]
 
 # ---------------- Header ----------------
 st.title("Bench Deployment Map")
-st.caption("Which reserve should go in when you're protecting a lead, and which when you're chasing one? "
-           "Each dot is a reserve. Right means better when leading, up means better when trailing, "
-           "and a bigger dot means more late, close-game minutes from the coach. "
-           "Impact is per 100 possessions, relative to the average reserve.")
+st.caption("Which reserve goes in when you are protecting a lead, and which when you are chasing one?")
 
-tab_map, tab_pick = st.tabs(["Quadrant map", "Situation picker"])
+tab_map, tab_pick, tab_method = st.tabs(["Deployment map", "Situation picker", "Methodology"])
 
-# ---------------- Quadrant ----------------
+# ---------------- Quadrant map ----------------
 with tab_map:
-    c1, c2, c3, c4 = st.columns(4)
-    for col, q in zip([c1, c2, c3, c4], QUADRANTS):
-        col.metric(q, int((view["quadrant"] == q).sum()), help=QUAD_HELP[q])
-
+    st.markdown(
+        "Each dot is a reserve. **Right** = adds win probability when his team is **ahead**. **Up** = adds it when his team is "
+        "**behind**. **Bigger dot** = on the floor for more of his team's high-leverage minutes. A **ringed** dot is "
+        "**underused**: strong scores, small share of the big moments. Faded dots have a 95% range that includes zero on both axes.")
     fig = go.Figure()
-    size_ref = max(ratings["hi_lev_share"].max(), 1e-9)
-    for q in QUADRANTS:
+    for q in QUADRANTS + ["Under 500 minutes"]:
         d = view[view["quadrant"] == q]
         if d.empty:
             continue
         err = {}
         if show_ci:
             err = dict(error_x=dict(type="data", symmetric=False, array=d["lead_hi"] - d["lead_impact"],
-                                    arrayminus=d["lead_impact"] - d["lead_lo"], color=GRID, thickness=1, width=0),
+                                    arrayminus=d["lead_impact"] - d["lead_lo"], color=AXIS, thickness=1, width=0),
                        error_y=dict(type="data", symmetric=False, array=d["trail_hi"] - d["trail_impact"],
-                                    arrayminus=d["trail_impact"] - d["trail_lo"], color=GRID, thickness=1, width=0))
+                                    arrayminus=d["trail_impact"] - d["trail_lo"], color=AXIS, thickness=1, width=0))
         fig.add_trace(go.Scatter(
             x=d["lead_impact"], y=d["trail_impact"], mode="markers", name=q,
-            customdata=d[["player", "team", "bench_min", "hi_lev_share", "recommendation"]],
-            marker=dict(size=8 + 22 * np.sqrt(d["hi_lev_share"] / size_ref), color=QUAD_COLORS[q],
-                        opacity=0.85, line=dict(color="#ffffff", width=2)),
+            customdata=d[["player", "team", "bench_min", "big_moment_share", "recommendation"]],
+            marker=dict(size=7 + 20 * d["big_moment_share"].clip(0, 1), color=QUAD_COLORS[q],
+                        opacity=np.where(d["confident"], 0.9, 0.4),
+                        line=dict(color=np.where(d["underused"], RING, "#ffffff"), width=np.where(d["underused"], 3, 1))),
             hovertemplate="<b>%{customdata[0]}</b> (%{customdata[1]})<br>"
-                          "Leading: %{x:+.1f} · Trailing: %{y:+.1f} per 100<br>"
-                          "Bench minutes: %{customdata[2]:,.0f} · late/close share: %{customdata[3]:.1%}<br>"
+                          "Ahead: %{x:+.1f} · Behind: %{y:+.1f}<br>"
+                          "%{customdata[2]:,.0f} bench minutes · on the floor for %{customdata[3]:.0%} of big moments<br>"
                           "%{customdata[4]}<extra></extra>",
             **err))
-    # Label the most extreme few so the chart reads without hovering.
-    if not view.empty:
-        score = view["lead_impact"].abs() + view["trail_impact"].abs()
-        for _, r in view.loc[score.nlargest(8 if team == "All teams" else 15).index].iterrows():
-            fig.add_annotation(x=r["lead_impact"], y=r["trail_impact"], text=r["player"], showarrow=False,
-                               yshift=12, font=dict(size=11, color=INK2))
-    lim_x = max(view["lead_impact"].abs().max() if not view.empty else 5, 5) * 1.15
-    lim_y = max(view["trail_impact"].abs().max() if not view.empty else 5, 5) * 1.15
-    for x, y, text in [(lim_x, lim_y, "Two-Way Closers"), (lim_x, -lim_y, "Lead Protectors"),
-                       (-lim_x, lim_y, "Comeback Catalysts"), (-lim_x, -lim_y, "Situational")]:
-        fig.add_annotation(x=x, y=y, text=f"<b>{text}</b>", showarrow=False, font=dict(size=13, color=INK2),
+    # Label a few notable reserves so the chart reads without hovering.
+    qual = view[view["quadrant"].isin(QUADRANTS)]
+    score = qual["lead_impact"] + qual["trail_impact"]
+    notable = list(qual[qual["underused"]].assign(s=score).nlargest(3, "s")["player"])
+    for q, key in [("Two-Way Closer", score), ("Lead Protector", qual["lead_impact"]), ("Comeback Catalyst", qual["trail_impact"])]:
+        d = qual[(qual["quadrant"] == q) & qual["confident"] & ~qual["player"].isin(notable)]
+        if len(d):
+            notable.append(d.loc[key[d.index].idxmax(), "player"])
+    for _, r in view[view["player"].isin(notable)].iterrows():
+        fig.add_annotation(x=r["lead_impact"], y=r["trail_impact"], text=r["player"], showarrow=False, yshift=14,
+                           font=dict(size=12, color=INK))
+    lim = 1.15 * max(view[["lead_impact", "trail_impact"]].abs().max().max() if len(view) else 5, 5)
+    for x, y, text in [(lim, lim, "Two-Way Closers"), (lim, -lim, "Lead Protectors"),
+                       (-lim, lim, "Comeback Catalysts"), (-lim, -lim, "Situational")]:
+        fig.add_annotation(x=x, y=y, text=f"<b>{text}</b>", showarrow=False, font=dict(size=14, color=INK2),
                            xanchor="right" if x > 0 else "left", yanchor="top" if y > 0 else "bottom")
     fig.add_hline(y=0, line=dict(color=AXIS, width=1))
     fig.add_vline(x=0, line=dict(color=AXIS, width=1))
     fig.update_layout(
-        height=620, plot_bgcolor="#ffffff", paper_bgcolor="#ffffff", font=dict(color=INK),
-        xaxis=dict(title="Lead-protection impact (per 100 possessions when leading)", range=[-lim_x, lim_x],
-                   gridcolor=GRID, zeroline=False, color=INK2),
-        yaxis=dict(title="Comeback impact (per 100 possessions when trailing)", range=[-lim_y, lim_y],
-                   gridcolor=GRID, zeroline=False, color=INK2),
+        height=640, plot_bgcolor="#ffffff", paper_bgcolor="#ffffff", font=dict(color=INK, size=13),
+        xaxis=dict(title=f"When ahead ({UNIT})", range=[-lim, lim], gridcolor=GRID, zeroline=False, color=INK2),
+        yaxis=dict(title=f"When behind ({UNIT})", range=[-lim, lim], gridcolor=GRID, zeroline=False, color=INK2),
         legend=dict(orientation="h", y=1.06, x=0), margin=dict(l=10, r=10, t=40, b=10), dragmode="pan")
-    event = st.plotly_chart(fig, use_container_width=True, on_select="rerun", selection_mode="points",
-                            key="quad")
+    event = st.plotly_chart(fig, on_select="rerun", selection_mode="points", key="quad")
 
-    # ---------------- Player panel ----------------
+    names = view.sort_values("player")["player"].tolist()
     clicked = None
     if event and event.get("selection", {}).get("points"):
         clicked = event["selection"]["points"][0]["customdata"][0]
-    names = view.sort_values("bench_min", ascending=False)["player"].tolist()
-    if not names:
-        st.info("No reserves match these filters.")
-        st.stop()
-    idx = names.index(clicked) if clicked in names else 0
-    player = st.selectbox("Player detail (or click a dot)", names, index=idx)
-    r = ratings.set_index("player").loc[player]
+    if clicked and clicked != st.session_state.get("last_click"):
+        st.session_state["last_click"] = st.session_state["player"] = clicked
+    if st.session_state.get("player") not in names:
+        st.session_state["player"] = None
+    player = st.selectbox("Click a dot, or choose a reserve, for his deployment card", names, index=None,
+                          placeholder="Choose a reserve", key="player")
 
-    st.subheader(f"{player} · {r['team']}")
-    m1, m2, m3, m4 = st.columns(4)
-    m1.markdown(f"Quadrant  \n**{r['quadrant']}**")
-    m2.metric("When leading", f"{r['lead_impact']:+.1f}", help=f"95% interval {r['lead_lo']:+.1f} to {r['lead_hi']:+.1f}")
-    m3.metric("When trailing", f"{r['trail_impact']:+.1f}", help=f"95% interval {r['trail_lo']:+.1f} to {r['trail_hi']:+.1f}")
-    m4.metric("Bench minutes", f"{r['bench_min']:,.0f}", help=f"{r['hi_lev_share']:.1%} of them late in close games")
-    st.markdown(f"**Recommendation:** {r['recommendation']}")
+    # ---------------- Game view ----------------
+    if game_id:
+        gm = games.set_index("game_id").loc[game_id]
+        with st.expander(f"Game view: {game_label}", expanded=player is None):
+            t = game_timeline(game_id)
+            line = go.Figure(go.Scatter(x=t["minute"], y=100 * t["home_wp"], mode="lines", line=dict(color=INK, width=2),
+                                        customdata=t["leverage"],
+                                        hovertemplate="Minute %{x:.1f}: " + gm["home_team"] + " %{y:.0f}% to win · leverage %{customdata:.1f}<extra></extra>"))
+            line.add_hline(y=50, line=dict(color=AXIS, width=1, dash="dot"))
+            line.update_layout(height=260, margin=dict(l=10, r=10, t=10, b=10), plot_bgcolor="#ffffff",
+                               xaxis=dict(title="Game minute", gridcolor=GRID, color=INK2),
+                               yaxis=dict(title=f"{gm['home_team']} win probability (%)", range=[0, 100], gridcolor=GRID, color=INK2))
+            st.plotly_chart(line, config=NO_BAR)
+            gb = game_bench[game_bench["game_id"] == game_id].sort_values("wpa_pp", ascending=False)
+            st.caption("Reserves in this game. Win probability gained is the team's total change while he was on the floor "
+                       "(not adjusted for teammates), so read it as what happened, not as a rating.")
+            st.dataframe(gb[["player", "team", "min", "poss", "wpa_pp", "avg_leverage"]].rename(columns={
+                "player": "Reserve", "team": "Team", "min": "Minutes", "poss": "Possessions",
+                "wpa_pp": "Win probability gained on court (points)", "avg_leverage": "Average leverage"}).round(1),
+                hide_index=True, width="stretch")
 
-    left, right = st.columns([3, 2])
-    with left:
-        st.markdown("**Impact by score and time** (per 100 possessions; blue = better than the average reserve)")
-        if heat is not None and (heat["player"] == player).any():
+    # ---------------- Player card ----------------
+    if player:
+        r = ratings.set_index("player").loc[player]
+        st.divider()
+        st.subheader(f"{player} · {r['team']} · {r['quadrant']}" + (" · Underused" if r["underused"] else ""))
+        st.markdown(f"**{r['recommendation']}**")
+        stats = [("When ahead", f"{r['lead_impact']:+.1f}", f"95% range {r['lead_lo']:+.1f} to {r['lead_hi']:+.1f}"),
+                 ("When behind", f"{r['trail_impact']:+.1f}", f"95% range {r['trail_lo']:+.1f} to {r['trail_hi']:+.1f}"),
+                 ("Bench minutes", f"{r['bench_min']:,.0f}", f"{r['bench_games']:.0f} games off the bench"),
+                 ("Share of big moments", f"{r['big_moment_share']:.0%}", "of his team's high-leverage minutes")]
+        for col, (label, value, note) in zip(st.columns(4), stats):
+            col.metric(label, value)
+            col.caption(note)
+        st.caption(f"Scores are {UNIT}, weighted by leverage and adjusted for the other nine players on the floor. "
+                   "Zero is an average player."
+                   + ("" if r["confident"] else " Both of his ranges include zero, so treat the scores as a lean."))
+
+        left, right = st.columns([3, 2])
+        with left:
+            st.markdown("**When he helps most: score and time**")
             h = heat[heat["player"] == player]
-            mo = [m for m in MARGIN_ORDER if m in set(h["margin_bucket"])] or sorted(h["margin_bucket"].unique())
-            to = [t for t in TIME_ORDER if t in set(h["time_bucket"])] or sorted(h["time_bucket"].unique())
-            z = h.pivot_table(index="margin_bucket", columns="time_bucket", values="impact").reindex(index=mo, columns=to)
-            n = h.pivot_table(index="margin_bucket", columns="time_bucket", values="poss").reindex(index=mo, columns=to)
-            lim = max(np.nanmax(np.abs(z.to_numpy())), 1)
+            z = h.pivot_table(index="margin_bucket", columns="time_bucket", values="impact").reindex(index=MARGIN_ORDER, columns=TIME_ORDER)
+            n = h.pivot_table(index="margin_bucket", columns="time_bucket", values="poss").reindex(index=MARGIN_ORDER, columns=TIME_ORDER).fillna(0)
+            lim_h = max(np.nanmax(np.abs(z.to_numpy())), 1)
+            text = [[("" if np.isnan(v) else f"<b>{v:+.1f}</b><br>{c:,.0f} poss") for v, c in zip(zr, nr)]
+                    for zr, nr in zip(z.to_numpy(), n.to_numpy())]
             hm = go.Figure(go.Heatmap(
-                z=z.to_numpy(), x=to, y=mo, zmin=-lim, zmax=lim, xgap=2, ygap=2,
-                colorscale=[[0, "#ec4647"], [0.5, "#efefef"], [1, "#257de0"]],
-                customdata=n.fillna(0).to_numpy(),
-                hovertemplate="%{y}, %{x}<br>Impact %{z:+.1f} per 100<br>%{customdata:,.0f} possessions<extra></extra>",
+                z=z.to_numpy(), x=TIME_ORDER, y=MARGIN_ORDER, zmin=-lim_h, zmax=lim_h, xgap=2, ygap=2,
+                colorscale=[[0, BAD], [0.5, "#f1f1f1"], [1, GOOD]], text=text, texttemplate="%{text}",
+                customdata=n.to_numpy(),
+                hovertemplate="%{y}, %{x}<br>%{z:+.1f} per 100<br>%{customdata:,.0f} possessions<extra></extra>",
                 colorbar=dict(title="per 100", thickness=10)))
-            hm.update_layout(height=360, margin=dict(l=10, r=10, t=10, b=10), plot_bgcolor="#ffffff",
-                             xaxis=dict(color=INK2), yaxis=dict(color=INK2))
-            st.plotly_chart(hm, use_container_width=True)
-        else:
-            st.info("No heatmap data for this player yet.")
-    with right:
-        for title, df, order in [("Against which opposing unit", matchup, ["bench-heavy", "mixed", "starter-heavy"]),
-                                 ("Game pace", pace, ["slow", "fast"])]:
-            st.markdown(f"**{title}**")
-            d = None if df is None else df[df["player"] == player]
-            if d is None or d.empty:
-                st.caption("No qualifying sample.")
-                continue
-            d = d.set_index("split_level").reindex([o for o in order if o in d["split_level"].values])
-            bar = go.Figure(go.Bar(x=d["impact"], y=d.index, orientation="h",
-                                   marker=dict(color=["#257de0" if v >= 0 else "#ec4647" for v in d["impact"]]),
-                                   customdata=d["poss"],
-                                   hovertemplate="%{y}: %{x:+.1f} per 100 (%{customdata:,.0f} poss)<extra></extra>"))
-            bar.update_layout(height=60 + 34 * len(d), margin=dict(l=10, r=10, t=0, b=10), plot_bgcolor="#ffffff",
-                              xaxis=dict(gridcolor=GRID, zeroline=True, zerolinecolor=AXIS, color=INK2),
-                              yaxis=dict(color=INK2), bargap=0.45)
-            st.plotly_chart(bar, use_container_width=True)
-        st.markdown("**Best and worst teammates**")
-        d = None if synergy is None else synergy[synergy["player"] == player]
-        if d is None or d.empty:
-            st.caption("No qualifying sample.")
-        else:
-            st.dataframe(d[["teammate", "shared_min", "impact"]].round(1), hide_index=True, use_container_width=True)
+            hm.update_layout(height=420, margin=dict(l=10, r=10, t=10, b=10), plot_bgcolor="#ffffff",
+                             xaxis=dict(color=INK2, side="top"), yaxis=dict(color=INK2))
+            st.plotly_chart(hm, config=NO_BAR)
+            st.caption("Each cell is his adjusted impact in that situation, pulled toward his overall score when the "
+                       "cell has few possessions.")
+        with right:
+            for title, df, order, note in [("Against which opposing unit", matchup, UNIT_ORDER, UNIT_HELP),
+                                           ("Game pace", pace, ["slow", "fast"], {"slow": "below-median pace", "fast": "above-median pace"})]:
+                st.markdown(f"**{title}**")
+                d = df[df["player"] == player].set_index("split_level").reindex(order).dropna(subset=["impact"])
+                if d.empty:
+                    st.caption("No qualifying sample.")
+                    continue
+                labels = [f"{lvl} ({note[lvl]}, {d.loc[lvl, 'poss']:,.0f} poss)" for lvl in d.index]
+                st.plotly_chart(bar_chart(d, labels, 60 + 36 * len(d)), width="stretch", config=NO_BAR)
+            st.markdown("**Teammates he plays best and worst with**")
+            d = synergy[synergy["player"] == player]
+            if d.empty:
+                st.caption("No teammate with 100+ shared minutes.")
+            else:
+                st.dataframe(d.assign(kind=d["kind"].str.capitalize())[["kind", "teammate", "shared_min", "impact"]].rename(columns={
+                    "kind": "", "teammate": "Teammate", "shared_min": "Shared minutes", "impact": "His impact together"}).round(1),
+                    hide_index=True, width="stretch")
 
-    with st.expander("Table view of all reserves shown"):
-        st.dataframe(view.round(2), hide_index=True, use_container_width=True)
+    with st.expander("Table of all reserves shown"):
+        cols = ["player", "team", "quadrant", "underused", "lead_impact", "lead_lo", "lead_hi", "trail_impact", "trail_lo",
+                "trail_hi", "bench_min", "big_moment_share", "hi_lev_share", "recommendation"]
+        st.dataframe(view[cols].round(2), hide_index=True, width="stretch")
 
 # ---------------- Situation picker ----------------
 with tab_pick:
-    st.markdown("Pick a game state and see which reserves have done best in it.")
-    a, b, c = st.columns(3)
-    pick_team = a.selectbox("Team", teams, key="pick_team")
+    st.markdown("Set the game situation. The picker ranks the team's reserves for that exact moment.")
+    a, b, c, d_, e = st.columns([1.2, 1.6, 1.6, 1, 1.4])
+    pick_team = a.selectbox("Your team", teams, index=teams.index(team) if team in teams else 0, key="pick_team")
     margin = b.slider("Score margin (your team)", -20, 20, 5)
     min_left = c.slider("Minutes left in the game", 0.0, 48.0, 5.0, step=0.5)
+    home = d_.radio("Court", ["Home", "Away"], horizontal=True) == "Home"
+    opp_unit = e.selectbox("Opponent's unit on the floor", ["Any"] + UNIT_ORDER,
+                           help="Starter-heavy: 4-5 of their starters on the floor. Mixed: 2-3. Bench-heavy: 0-1.")
     mb, tb = margin_bucket(margin), time_bucket(min_left)
-    st.caption(f"Using the **{mb}**, **{tb}** cell, blended with each player's overall "
-               f"{'leading' if margin > 0 else 'trailing' if margin < 0 else 'average'} rating when the cell is thin.")
+    state_col, state_word = ("lead_impact", "ahead") if margin > 0 else ("trail_impact", "behind") if margin < 0 else (None, "tied")
+
+    now = wp_grid[(wp_grid["margin"] == margin) & (wp_grid["sec_left"] == int(round(min_left * 2)) * 30) & (wp_grid["home"] == home)].iloc[0]
+    st.markdown(f"**{mb}, {tb}.** Win probability right now: **{now['wp']:.0%}**. "
+                f"This possession matters **{now['leverage']:.1f}x** as much as an average one.")
+
     roster = ratings[(ratings["team"] == pick_team) & (ratings["bench_min"] >= min_minutes)].copy()
-    prior = (roster["lead_impact"] if margin > 0 else roster["trail_impact"] if margin < 0
-             else (roster["lead_impact"] + roster["trail_impact"]) / 2)
-    cell = pd.DataFrame(columns=["player", "poss", "impact"]) if heat is None else \
-        heat[(heat["margin_bucket"] == mb) & (heat["time_bucket"] == tb)][["player", "poss", "impact"]]
+    if roster.empty:
+        roster = ratings[ratings["team"] == pick_team].copy()
+    roster["overall"] = roster[state_col] if state_col else (roster["lead_impact"] + roster["trail_impact"]) / 2
+    cell = heat[(heat["margin_bucket"] == mb) & (heat["time_bucket"] == tb)][["player", "poss", "impact"]]
     roster = roster.merge(cell, on="player", how="left")
     roster["poss"] = roster["poss"].fillna(0)
-    roster["impact"] = roster["impact"].fillna(0)
-    roster["estimate"] = (roster["poss"] * roster["impact"] + PICKER_SHRINK * prior.to_numpy()) / (roster["poss"] + PICKER_SHRINK)
-    roster = roster.sort_values("estimate", ascending=False)
-    out = roster[["player", "estimate", "poss", "quadrant", "bench_min", "recommendation"]].rename(columns={
-        "player": "Player", "estimate": "Expected impact per 100", "poss": "Possessions in this state",
-        "quadrant": "Quadrant", "bench_min": "Bench minutes", "recommendation": "Recommendation"})
-    if out.empty:
+    roster["estimate"] = roster["impact"].fillna(roster["overall"])  # no possessions in this cell: use the overall score
+    if opp_unit != "Any":
+        mu = matchup[matchup["player"].isin(roster["player"])]
+        avg = (mu["impact"] * mu["poss"]).groupby(mu["player"]).sum() / mu.groupby("player")["poss"].sum()
+        level = mu[mu["split_level"] == opp_unit].set_index("player")["impact"]
+        roster["unit_adj"] = roster["player"].map(level - avg).fillna(0)
+        roster["estimate"] += roster["unit_adj"]
+    roster = roster.sort_values("estimate", ascending=False).reset_index(drop=True)
+
+    if roster.empty:
         st.info("No rated reserves for this team.")
     else:
-        top = out.iloc[0]
-        st.success(f"**Send in {top['Player']}** ({top['Expected impact per 100']:+.1f} per 100 vs the average reserve).")
-        st.dataframe(out.round(1), hide_index=True, use_container_width=True)
+        top = roster.iloc[0]
+        reason = (f"In {top['poss']:,.0f} possessions like this ({mb.lower()}, {tb}) his adjusted impact is "
+                  f"{top['impact']:+.1f} per 100" if top["poss"] > 0 else "He has no possessions in exactly this situation, so this uses his overall score")
+        reason += f"; when {state_word} overall he is {top['overall']:+.1f}"
+        if state_col:
+            lo, hi = top[state_col.replace("impact", "lo")], top[state_col.replace("impact", "hi")]
+            reason += f" (95% range {lo:+.1f} to {hi:+.1f})"
+        if opp_unit != "Any":
+            reason += f"; against {opp_unit} units he moves by {top['unit_adj']:+.1f}"
+        reason += f". He is on the floor for {top['big_moment_share']:.0%} of the team's high-leverage minutes."
+        st.success(f"**Send in {top['player']}.** Expected {top['estimate']:+.1f} {UNIT}. {reason}")
+        if len(roster) > 1 and top["estimate"] - roster.iloc[1]["estimate"] < 0.5:
+            st.caption(f"It is close: {roster.iloc[1]['player']} is within half a point.")
+        out = roster[["player", "estimate", "poss", "overall", "quadrant", "underused", "bench_min", "big_moment_share"]].rename(columns={
+            "player": "Reserve", "estimate": "Expected impact here", "poss": "Possessions in this situation",
+            "overall": f"Overall when {state_word}", "quadrant": "Quadrant", "underused": "Underused",
+            "bench_min": "Bench minutes", "big_moment_share": "Share of big moments"})
+        out.index = out.index + 1
+        st.dataframe(out.round(2), width="stretch")
+        st.caption(f"Impact is in {UNIT}, adjusted for the other nine players. Situations with few possessions are pulled "
+                   "toward the reserve's overall score, so the ranking never rests on a handful of plays.")
+
+# ---------------- Methodology ----------------
+with tab_method:
+    wp, meta = load_json("wp_model"), load_json("ratings_meta", playoffs)
+    cal = load("wp_calibration", False)
+    left, right = st.columns([2, 3])
+    with left:
+        st.markdown("**Is the win-probability model right?**")
+        cf = go.Figure()
+        cf.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line=dict(color=AXIS, dash="dash", width=1), name="Perfect"))
+        cf.add_trace(go.Scatter(x=cal["predicted"], y=cal["actual"], mode="lines+markers", name="Model",
+                                line=dict(color=RING, width=2), marker=dict(size=8), customdata=cal["possessions"],
+                                hovertemplate="Predicted %{x:.0%}, actually won %{y:.0%}<br>%{customdata:,.0f} possessions<extra></extra>"))
+        cf.update_layout(height=420, plot_bgcolor="#ffffff", margin=dict(l=10, r=10, t=10, b=10), showlegend=False,
+                         xaxis=dict(title="Predicted win probability", tickformat=".0%", range=[0, 1], gridcolor=GRID, color=INK2),
+                         yaxis=dict(title="How often that team actually won", tickformat=".0%", range=[0, 1], gridcolor=GRID, color=INK2))
+        st.plotly_chart(cf, config=NO_BAR)
+        ho = wp["held_out"]
+        st.caption(f"Calibration on games the model never saw ({ho['games']:,} games, {ho['folds']} folds split by game). "
+                   f"Log loss {ho['log_loss']:.3f}, Brier score {ho['brier']:.3f} (a coin flip scores 0.693 and 0.250). "
+                   f"When the model says 70%, teams win about 70% of the time.")
+    with right:
+        sh = meta["split_half"]
+        st.markdown(f"""
+**The method in plain English**
+
+1. **Possessions.** The play-by-play is cut into {meta['possessions']:,} possessions. Each one knows the score, the clock and all ten players on the floor. Possession points add up to the final score in every game.
+2. **Win probability.** A logistic regression predicts who wins from the score margin, time left, who has the ball and who is at home. Margin counts for more as time runs out.
+3. **Leverage.** For every possession: how far would win probability move if the offense scores versus doesn't? The average possession is 1. The last two minutes of a one-possession game average about 6. A 20-point fourth quarter is about 0.
+4. **Player scores.** A ridge regression on stretches with the same ten players asks how much win probability a team gains per 100 possessions with this player on the floor, **after accounting for the other nine**. Possessions are weighted by leverage, so garbage time barely counts. It is run for when the team is ahead and when it is behind, which gives the two axes. The ridge penalty ({meta['alpha']:,.0f}) was chosen by cross-validation split by game.
+5. **Ranges.** The season is re-drawn {meta['n_boot']} times by resampling whole games. The middle 95% of the results is the range. A reserve whose range includes zero on both axes is faded on the map.
+6. **Context.** The heatmap, opposing-unit, pace and teammate views use the same adjusted, leverage-weighted measure, pulled toward the reserve's overall score when a slice is thin.
+7. **Reserve.** A player who did not start that game. Quadrant labels need 500 bench minutes.
+8. **Underused.** Top-quarter combined score, a range above zero on at least one axis, and on the floor for a smaller share of his team's high-leverage minutes than the typical reserve.
+
+**What this cannot tell you**
+
+- **One season is a small sample.** Ratings from odd-numbered games and even-numbered games correlate {sh['overall']:.2f} for a reserve's combined score, and {sh['lead']:.2f} and {sh['trail']:.2f} for the ahead and behind scores on their own. That is normal for adjusted plus-minus over one season, and it is why every score comes with a range.
+- **Ahead versus behind is a description, not a trait.** The gap between a reserve's two scores does not repeat from one half of the season to the other (correlation {sh['lead_minus_trail']:.2f}). Read a quadrant as "this is how his minutes have gone this season", and lean on the combined score and the ranges.
+- **No tracking or box-score data.** The model sees who was on the floor and what happened to win probability. It does not know who took the shot or who guarded whom.
+- **Coaches choose the minutes.** A reserve who only plays with the starters, or only in certain matchups, is harder to separate from his context, even after the adjustment.
+- **Only the provided 2025-26 file is used.** No other seasons and no outside data. The models are trained on the regular season and In-Season Tournament. Playoffs are an optional filter.
+
+**AI-use disclosure**
+
+AI assistants (Anthropic's Claude, and OpenAI Codex for an early draft of the context splits) were used for data profiling, code drafting, checks and documentation. The team chose the framework, reviewed the method and results, and is responsible for every number shown.
+""")
