@@ -9,7 +9,7 @@ import streamlit as st
 
 PAPER, PANEL, RULE, INK, MUTED = "#F6F3EC", "#FFFFFF", "#DDD6C8", "#1C1C1A", "#6B665C"
 ACCENT = "#9B1B30"  # the one accent: selection, the underused ring, "helps here"
-QUAD = {"Two-Way Closer": ACCENT, "Lead Protector": "#3D5A80", "Comeback Catalyst": "#C98A1B",
+QUAD = {"Go-To Closer": ACCENT, "Lead Protector": "#3D5A80", "Comeback Catalyst": "#C98A1B",
         "Situational": "#B8B1A5", "Under 500 minutes": RULE}
 HOT, COLD = ACCENT, QUAD["Lead Protector"]  # heatmap and bars: hot zone / cold zone, as on a shot chart
 SERIF = '"Source Serif 4", Georgia, serif'

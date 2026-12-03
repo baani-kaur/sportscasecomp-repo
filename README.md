@@ -13,7 +13,7 @@ The landing page is one chart. Every reserve is a dot.
 - **Dot size** is how much of his team's high-leverage time the coach already gives him.
 - A **ringed** dot is **underused**: strong scores, small share of the big moments.
 
-That splits reserves into four groups: Two-Way Closers, Lead Protectors, Comeback Catalysts and Situational players. Click a dot to see a one-sentence recommendation, both scores with 95% ranges, a score-by-time heatmap, how he does against starter-heavy or bench-heavy opposing units, in fast or slow games, and which teammates he plays best with. The **situation picker** takes a score margin, time left and team, and ranks that team's reserves for that exact moment. The **methodology** tab shows the calibration chart, the method and its limits.
+That splits reserves into four groups: Go-To Closers, Lead Protectors, Comeback Catalysts and Situational players. Click a dot to see a one-sentence recommendation, both scores with 95% ranges, a score-by-time heatmap, how he does against starter-heavy or bench-heavy opposing units, in fast or slow games, and which teammates he plays best with. The **situation picker** takes a score margin, time left and team, and ranks that team's reserves for that exact moment. The **methodology** tab shows the calibration chart, the method and its limits.
 
 ## Data
 

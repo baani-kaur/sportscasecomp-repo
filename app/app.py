@@ -21,9 +21,9 @@ from theme import ACCENT, COLD, HOT, INK, MUTED, PANEL, PAPER, QUAD, RULE, SMALL
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 
-QUADRANTS = ["Two-Way Closer", "Lead Protector", "Comeback Catalyst", "Situational"]
+QUADRANTS = ["Go-To Closer", "Lead Protector", "Comeback Catalyst", "Situational"]
 QUAD_HELP = {
-    "Two-Way Closer": "adds win probability both when ahead and when behind",
+    "Go-To Closer": "adds win probability both when ahead and when behind",
     "Lead Protector": "adds win probability when his team is ahead",
     "Comeback Catalyst": "adds win probability when his team is behind",
     "Situational": "below the average player in both states",
@@ -164,7 +164,7 @@ with tab_map:
     qual = view[view["quadrant"].isin(QUADRANTS)]
     score = qual["lead_impact"] + qual["trail_impact"]
     notable = list(qual[qual["underused"]].assign(s=score).nlargest(3, "s")["player"])
-    for q, key in [("Two-Way Closer", score), ("Lead Protector", qual["lead_impact"]), ("Comeback Catalyst", qual["trail_impact"])]:
+    for q, key in [("Go-To Closer", score), ("Lead Protector", qual["lead_impact"]), ("Comeback Catalyst", qual["trail_impact"])]:
         d = qual[(qual["quadrant"] == q) & qual["confident"] & ~qual["player"].isin(notable)]
         if len(d):
             notable.append(d.loc[key[d.index].idxmax(), "player"])
@@ -174,7 +174,7 @@ with tab_map:
                            yshift=DOT(pd.Series([r["big_moment_share"]]))[0] / 2 + ring + 11,
                            font=dict(size=SMALL, color=INK), bgcolor=PANEL, borderpad=1)
     lim = 1.15 * max(view[["lead_impact", "trail_impact"]].abs().max().max() if len(view) else 5, 5)
-    for x, y, text in [(lim, lim, "Two-Way Closers"), (lim, -lim, "Lead Protectors"),
+    for x, y, text in [(lim, lim, "Go-To Closers"), (lim, -lim, "Lead Protectors"),
                        (-lim, lim, "Comeback Catalysts"), (-lim, -lim, "Situational")]:
         fig.add_annotation(x=x, y=y, text=f"<b>{text}</b>", showarrow=False, font=dict(size=14, color=MUTED),
                            xanchor="right" if x > 0 else "left", yanchor="top" if y > 0 else "bottom")

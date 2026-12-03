@@ -1,9 +1,9 @@
-Qualified reserves (500+ bench minutes): 207.  Quadrants: {'Two-Way Closer': 67, 'Situational': 64, 'Comeback Catalyst': 42, 'Lead Protector': 34}
+Qualified reserves (500+ bench minutes): 207.  Quadrants: {'Go-To Closer': 67, 'Situational': 64, 'Comeback Catalyst': 42, 'Lead Protector': 34}
 Underused rule: combined score >= +1.24 (top quarter) and on the floor for < 44.1% of the team's high-leverage time (median), with a range above zero on one axis. Flagged: 8
 
 Eye test. Each quadrant, sorted by combined score:
 
-Two-Way Closer (67): top 10
+Go-To Closer (67): top 10
            player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
       Alex Caruso  OKC    1376.83         6.87          4.33              0.66       True      False
  Payton Pritchard  BOS    1147.70         7.95          2.09              0.92       True      False
@@ -15,7 +15,7 @@ Two-Way Closer (67): top 10
       Tyler Kolek  NYK     770.35         3.44          3.37              0.36      False      False
 Mitchell Robinson  NYK    1130.40         5.02          1.74              0.48       True      False
      Clint Capela  HOU     870.18         2.36          4.33              0.13       True       True
-Two-Way Closer: bottom 10
+Go-To Closer: bottom 10
           player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
       Vit Krejci  ATL    1206.45         0.68          0.43              0.49      False      False
 Ryan Kalkbrenner  CHA     721.37         0.88          0.22              0.36      False      False

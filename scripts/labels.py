@@ -3,7 +3,7 @@
 Usage: python3 scripts/labels.py [--include-playoffs]     (run ratings.py and splits.py first)
 
 Adds three columns to outputs/player_ratings.csv:
-- quadrant: fixed zero lines. Two-Way Closer (lead > 0 and trail > 0), Lead Protector (lead > 0 only),
+- quadrant: fixed zero lines. Go-To Closer (lead > 0 and trail > 0), Lead Protector (lead > 0 only),
   Comeback Catalyst (trail > 0 only), Situational (neither). Reserves under 500 bench minutes get
   "Under 500 minutes" instead of a quadrant.
 - underused: True when the reserve's combined score (mean of lead and trail) is in the top quarter of
@@ -24,8 +24,8 @@ MIN_MINUTES = 500     # bench minutes needed for a quadrant label
 MIN_SPLIT_POSS = 200  # possessions a split level needs before the sentence mentions it
 MIN_CELL_POSS = 100   # possessions a heatmap cell needs before the sentence mentions it
 MIN_GAP = 1.0         # pp per 100 between the best and worst level before the sentence picks a side
-QUADRANTS = ["Two-Way Closer", "Lead Protector", "Comeback Catalyst", "Situational"]
-STATE = {"Two-Way Closer": "Use in close games, ahead or behind,", "Lead Protector": "Use when protecting a lead",
+QUADRANTS = ["Go-To Closer", "Lead Protector", "Comeback Catalyst", "Situational"]
+STATE = {"Go-To Closer": "Use in close games, ahead or behind,", "Lead Protector": "Use when protecting a lead",
          "Comeback Catalyst": "Use when chasing a deficit", "Situational": "Keep to lower-leverage minutes, ideally"}
 UNIT = {"starter-heavy": "against starter-heavy lineups", "mixed": "against mixed lineups", "bench-heavy": "against bench units"}
 PACE = {"fast": "in fast games", "slow": "in slow games"}
@@ -54,7 +54,7 @@ def main():
     r["quadrant"] = "Situational"
     r.loc[lead & ~trail, "quadrant"] = "Lead Protector"
     r.loc[~lead & trail, "quadrant"] = "Comeback Catalyst"
-    r.loc[lead & trail, "quadrant"] = "Two-Way Closer"
+    r.loc[lead & trail, "quadrant"] = "Go-To Closer"
     r.loc[~qualified, "quadrant"] = "Under 500 minutes"
 
     score = (r["lead_impact"] + r["trail_impact"]) / 2
@@ -103,9 +103,9 @@ def main():
         return
     # Deck examples: the clearest case in each interesting quadrant plus the strongest underused reserve.
     # A pick needs a range above zero on the axis that defines its quadrant.
-    sure = {"Two-Way Closer": (q["lead_lo"] > 0) | (q["trail_lo"] > 0), "Lead Protector": q["lead_lo"] > 0,
+    sure = {"Go-To Closer": (q["lead_lo"] > 0) | (q["trail_lo"] > 0), "Lead Protector": q["lead_lo"] > 0,
             "Comeback Catalyst": q["trail_lo"] > 0}
-    rank = {"Two-Way Closer": q["score"], "Lead Protector": q["lead_impact"] - q["trail_impact"],
+    rank = {"Go-To Closer": q["score"], "Lead Protector": q["lead_impact"] - q["trail_impact"],
             "Comeback Catalyst": q["trail_impact"] - q["lead_impact"]}
     picks, alternates = [], {}
     for quad in QUADRANTS[:3]:

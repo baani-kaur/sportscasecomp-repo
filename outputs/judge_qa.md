@@ -75,7 +75,7 @@ One design choice matters here. We first measured "trust" as the share of a play
 | Ridge penalty | 4,000, 5-fold cross-validation split by game |
 | Bootstrap | 200 resamples of whole games |
 | Qualified reserves (500+ bench minutes) | 195 |
-| Quadrants | 63 Two-Way Closers, 34 Lead Protectors, 36 Comeback Catalysts, 62 Situational |
+| Quadrants | 63 Go-To Closers, 34 Lead Protectors, 36 Comeback Catalysts, 62 Situational |
 | Range clear of zero on at least one axis | 47 of 195 |
 | Underused | 11 |
 | Split-half reliability | combined 0.19, ahead 0.12, behind 0.10, ahead minus behind 0.00 |

@@ -23,7 +23,7 @@ Audit of `app/app.py` as it stood at commit `af91f00`, run on `localhost:8501` w
 | 8 | Overplotting: dots range from 7 to 27px at high saturation, so the centre of the map is a blob. | `app/app.py:139` |
 | 9 | Labels collide with dots (Hugo Gonzalez, Josh Okogie, Payton Pritchard). | `app/app.py:156` |
 | 10 | The legend and the corner labels both name the quadrants. One is enough, and position already encodes the quadrant. | `app/app.py:159-169` |
-| 11 | Colour does two jobs: blue means "Two-Way Closer" on the map and "good" in the bars and heatmap. | `QUAD_COLORS`, `GOOD`, `BAD` |
+| 11 | Colour does two jobs: blue means "Go-To Closer" on the map and "good" in the bars and heatmap. | `QUAD_COLORS`, `GOOD`, `BAD` |
 | 12 | The heatmap's colour bar repeats what every cell already prints. Axis ticks on the bars repeat the value labels. | Player card |
 | 13 | The picker's answer sits in a green "success" box. Green says "it worked", not "this is the pick". | `app/app.py:311` |
 | 14 | Tables show raw floats (0.57, 509.4) and a checkbox column for "Underused". | Picker and card tables |

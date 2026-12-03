@@ -1,9 +1,9 @@
-Qualified reserves (500+ bench minutes): 195.  Quadrants: {'Two-Way Closer': 63, 'Situational': 62, 'Comeback Catalyst': 36, 'Lead Protector': 34}
+Qualified reserves (500+ bench minutes): 195.  Quadrants: {'Go-To Closer': 63, 'Situational': 62, 'Comeback Catalyst': 36, 'Lead Protector': 34}
 Underused rule: combined score >= +1.20 (top quarter) and on the floor for < 44.8% of the team's high-leverage time (median), with a range above zero on one axis. Flagged: 11
 
 Eye test. Each quadrant, sorted by combined score:
 
-Two-Way Closer (63): top 10
+Go-To Closer (63): top 10
           player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
 Payton Pritchard  BOS     916.22         6.93          2.54              0.94       True      False
      Alex Caruso  OKC    1024.48         4.11          3.89              0.66      False      False
@@ -15,7 +15,7 @@ Tim Hardaway Jr.  DEN    1945.53         5.06          2.20              0.73   
   Jordan Goodwin  PHX    1313.62         4.70          2.03              0.64       True      False
    Hugo Gonzalez  BOS    1020.68         0.22          6.41              0.40       True       True
     Dylan Harper  SAS    1484.47         3.12          3.06              0.44      False      False
-Two-Way Closer: bottom 10
+Go-To Closer: bottom 10
             player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
   Ryan Kalkbrenner  CHA     691.15         0.86          0.50              0.37      False      False
         Al Horford  GSW     665.20         1.22          0.08              0.54      False      False
