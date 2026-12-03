@@ -6,6 +6,9 @@ __pycache__/
 nba data/
 data/*
 !data/.gitkeep
+# Derived tables are small (~5 MB) and shared through the repo
+!data/possessions.parquet
+!data/stints.parquet
 # Organizer materials: keep out of the repo in case it goes public
 Case Prompt MSBA 1st Round.pdf
 Competition Rulebook MSBA 1st Round.pdf

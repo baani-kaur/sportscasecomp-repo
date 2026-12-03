@@ -22,7 +22,7 @@ streamlit run app/app.py
 |---|---|
 | `scripts/` | Data profiling and pipeline steps (possessions → WP model → ratings → splits) |
 | `app/` | Streamlit dashboard |
-| `data/` | Raw CSV and derived parquet tables (gitignored) |
+| `data/` | Raw CSV (gitignored) and the derived `possessions.parquet` / `stints.parquet` (committed; see [docs/DATA_TABLES.md](docs/DATA_TABLES.md)) |
 | `outputs/` | Small result CSVs and figures used by the app and deck |
 | `docs/` | Data brief, idea evaluation, team plan |
 

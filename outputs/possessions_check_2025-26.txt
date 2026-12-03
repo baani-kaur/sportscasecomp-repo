@@ -1,0 +1,11 @@
+Games: 1322  possessions: 267,985  stints: 41,816
+Score check: 1322/1322 games where possession points add up to the final score
+Possessions per team per 48: mean 100.8
+Points per 100 possessions: 113.5  (defense-side points, e.g. technical FTs: 265)
+Clock check: 100.0% of periods have possession time adding up to the period length
+Possessions with a mid-possession lineup change: 11.9%
+Possessions with a missing player slot: 0
+Mean possession length: 14.3s;  zero-length possessions: 1.4%
+Stints: median 5 possessions, 1.2 min;  states: {'close': 17548, 'lead': 13261, 'trail': 11007}
+Game types (possessions): {'regular': 236429, 'playoffs': 16648, 'ist': 13723, 'playin': 1185}
+Wrote data/possessions.parquet and data/stints.parquet
