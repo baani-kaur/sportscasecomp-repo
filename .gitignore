@@ -12,3 +12,5 @@ data/*
 # Organizer materials: keep out of the repo in case it goes public
 Case Prompt MSBA 1st Round.pdf
 Competition Rulebook MSBA 1st Round.pdf
+
+.claude/
