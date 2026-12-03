@@ -1,5 +1,5 @@
 """Profile one season of play-by-play: schema, event types, feasibility checks, sanity stats.
-Usage: python3 scripts/profile_season.py "nba data/2025-2026_combined_stats.csv"
+Usage: python3 scripts/profile_season.py data/2025-2026_combined_stats.csv
 """
 import sys, pandas as pd, numpy as np
 

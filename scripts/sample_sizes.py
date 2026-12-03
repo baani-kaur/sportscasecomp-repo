@@ -1,5 +1,5 @@
 """Sample-size checks for candidate angles: head-to-head pair minutes, leverage/lead/deficit splits for reserves.
-Usage: python3 scripts/sample_sizes.py "nba data/2025-2026_combined_stats.csv"
+Usage: python3 scripts/sample_sizes.py data/2025-2026_combined_stats.csv
 """
 import sys, itertools, collections, pandas as pd, numpy as np
 A=["a1","a2","a3","a4","a5"]; H=["h1","h2","h3","h4","h5"]

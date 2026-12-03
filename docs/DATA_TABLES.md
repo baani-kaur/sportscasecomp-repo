@@ -3,7 +3,7 @@
 Built by `scripts/build_possessions.py` from the 2025-26 play-by-play only. Rebuild with:
 
 ```bash
-python3 scripts/build_possessions.py "nba data/2025-2026_combined_stats.csv"
+python3 scripts/build_possessions.py data/2025-2026_combined_stats.csv
 ```
 
 It takes about 30 seconds. Validation output is in `outputs/possessions_check_2025-26.txt`. Both tables are small enough to commit, so they are in the repo (the raw CSV is not).

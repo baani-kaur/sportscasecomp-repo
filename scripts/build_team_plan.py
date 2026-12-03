@@ -1,4 +1,4 @@
-"""Builds docs/TEAM_PLAN.pdf (plain-language team plan). Usage: python3 scripts/build_team_plan.py"""
+"""Builds docs/planning/TEAM_PLAN.pdf (plain-language team plan). Usage: python3 scripts/build_team_plan.py"""
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -167,6 +167,6 @@ s.append(ul(["<i>&ldquo;Isn't this just plus/minus?&rdquo;</i> No. It accounts f
              "<i>&ldquo;How do you know the win-probability model is right?&rdquo;</i> The calibration chart and testing on games the model never saw.",
              "<i>&ldquo;Did you use outside data?&rdquo;</i> No. Only the provided 2025-26 file."], SM))
 
-SimpleDocTemplate("docs/TEAM_PLAN.pdf", pagesize=letter, leftMargin=48, rightMargin=48, topMargin=42, bottomMargin=42,
+SimpleDocTemplate("docs/planning/TEAM_PLAN.pdf", pagesize=letter, leftMargin=48, rightMargin=48, topMargin=42, bottomMargin=42,
                   title="Bench Deployment Map: Team Plan").build(s)
 print("ok")

@@ -4,6 +4,23 @@ USC MSBA Sports Data Analytics Case Competition, Round 1 (December 2026). An int
 
 **Live dashboard:** `<add the Streamlit URL here after deploying>`
 
+**Team:** Krrish, Baani, Patrick, Vishnu, Stefan
+
+![The deployment map: every reserve placed by lead-protection and comeback impact](docs/screenshots/after_map_1440x900.png)
+
+## Submission checklist
+
+| Requirement (case prompt and rulebook) | Where it is |
+|---|---|
+| Live interactive dashboard with scenario filtering by game, time, lineup or player | Link above; filters for team, game, playoffs and minutes, plus the situation picker (score margin, time left, team) |
+| Documented source code and data pipeline | `scripts/` (each file opens with what it does and how to run it), `run_all.sh`, [pipeline table](#pipeline) |
+| Execution instructions | [How to run](#how-to-run) |
+| Dependency manifest | `requirements.txt` (pinned) |
+| Methodology | [Method in plain English](#method-in-plain-english), [Limitations](#limitations), [docs/DATA_TABLES.md](docs/DATA_TABLES.md), the app's Methodology tab |
+| AI tool disclosure | [AI-use disclosure](#ai-use-disclosure) |
+| Only the provided data | [Data](#data): one 2025-26 play-by-play file, nothing else |
+| Public or shared repository | This repository is public |
+
 ## What it does
 
 The landing page is one chart. Every reserve is a dot.
@@ -21,7 +38,7 @@ Only the organizer-provided file is used: `2025-2026_combined_stats.csv` (2025-2
 
 ## How to run
 
-Tested on Python 3.9. The pinned packages also install on Python 3.12.
+Use Python 3.9 to 3.12. Tested on 3.9 and on a fresh clone with 3.12. Python 3.13 will not work with these pins, because SciPy 1.13 has no 3.13 wheels.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -31,6 +48,12 @@ streamlit run app/app.py
 ```
 
 `run_all.sh` takes the raw file's path as an optional argument. The repo already contains the small derived tables and outputs, so `streamlit run app/app.py` works straight after cloning, without the raw file.
+
+### Deploying the dashboard
+
+On [Streamlit Community Cloud](https://share.streamlit.io): **Create app**, pick this repository, branch `main`, main file `app/app.py`, and under **Advanced settings** set Python to **3.12**. The app reads only committed files (`outputs/` and `data/*.parquet`), so it needs no secrets and no raw data.
+
+### Pipeline
 
 | Step | Script | Writes |
 |---|---|---|
@@ -50,7 +73,7 @@ Steps 3 to 5 run a second time with `--include-playoffs` and write to `outputs/p
 | `app/` | Streamlit dashboard (`app.py`) and its theme (`theme.py`) |
 | `data/` | Raw CSV (gitignored) and the two derived tables (committed, about 12 MB; see [docs/DATA_TABLES.md](docs/DATA_TABLES.md)) |
 | `outputs/` | Result CSVs, reports and figures the app and deck use; [judge Q&A](outputs/judge_qa.md); [deck examples](outputs/deck_examples.md) |
-| `docs/` | Data brief, idea evaluation, team plan, design audit |
+| `docs/` | Table definitions ([DATA_TABLES.md](docs/DATA_TABLES.md)) and app screenshots; `docs/planning/` keeps the team's working documents (meeting brief, idea evaluation, team plan, design audit) |
 
 ## Method in plain English
 

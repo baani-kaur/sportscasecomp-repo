@@ -38,7 +38,7 @@ AWAY = [f"a{i}" for i in range(1, 6)]
 OFF = [f"off{i}" for i in range(1, 6)]
 DEF = [f"def{i}" for i in range(1, 6)]
 NON_ACTIONS = ["free throw", "substitution", "timeout", "start of period", "end of period", "end of game", "ejection"]
-LEAD_THRESHOLD = 6  # |margin| >= 6 is lead/trail, otherwise close (matches docs/IDEA_EVAL.md)
+LEAD_THRESHOLD = 6  # |margin| >= 6 is lead/trail, otherwise close (matches docs/planning/IDEA_EVAL.md)
 GAME_TYPES = {"Regular Season": "regular", "In-Season Tournament": "ist", "Play-In": "playin", "Playoffs": "playoffs"}
 
 
