@@ -2,7 +2,7 @@
 
 USC MSBA Sports Data Analytics Case Competition, Round 1 (December 2026). An interactive tool that helps a coach answer one question: **which bench player should I put in right now?**
 
-**Live dashboard:** `<add the Streamlit URL here after deploying>`
+**Live dashboard:** https://sportscasecomp-repo-benchdeploymentmap.streamlit.app/
 
 **Team:** Krrish, Baani, Patrick, Vishnu, Stefan
 
