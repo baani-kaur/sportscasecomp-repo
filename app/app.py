@@ -247,7 +247,7 @@ with tab_map:
                     st.caption("No qualifying sample.")
                     continue
                 labels = [f"{lvl} ({note[lvl]}, {d.loc[lvl, 'poss']:,.0f} poss)" for lvl in d.index]
-                st.plotly_chart(bar_chart(d, labels, 60 + 36 * len(d)), width="stretch", config=NO_BAR)
+                st.plotly_chart(bar_chart(d, labels, 60 + 36 * len(d)), config=NO_BAR)
             st.markdown("**Teammates he plays best and worst with**")
             d = synergy[synergy["player"] == player]
             if d.empty:

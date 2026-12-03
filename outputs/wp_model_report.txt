@@ -1,4 +1,3 @@
-Matplotlib is building the font cache; this may take a moment.
 Held-out scores (1231 regular-season + IST games, 5 folds split by game, each game scored by a model that never saw it):
   log loss 0.4809   Brier 0.1638   AUC 0.8370
   without margin x time: log loss 0.4987, Brier 0.1683   (coin flip: log loss 0.6931, Brier 0.2500)
