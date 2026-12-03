@@ -1,3 +1,25 @@
+# Scouting Report theme. app/theme.py repeats these values for the charts: change a colour in both places.
 [theme]
 base = "light"
-primaryColor = "#257de0"
+primaryColor = "#9B1B30"
+backgroundColor = "#F6F3EC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1C1C1A"
+linkColor = "#9B1B30"
+borderColor = "#DDD6C8"
+dataframeBorderColor = "#DDD6C8"
+dataframeHeaderBackgroundColor = "#F6F3EC"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "4px"
+font = "'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+headingFont = "'Source Serif 4', Georgia, serif"
+headingFontWeights = 600
+headingFontSizes = ["2.25rem", "1.5rem", "1.375rem"]
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F3EC"
+
+[client]
+toolbarMode = "minimal"

@@ -50,7 +50,7 @@ Steps 3 to 5 run a second time with `--include-playoffs` and write to `outputs/p
 | `app/` | Streamlit dashboard (`app.py`) and its theme (`theme.py`) |
 | `data/` | Raw CSV (gitignored) and the two derived tables (committed, about 12 MB; see [docs/DATA_TABLES.md](docs/DATA_TABLES.md)) |
 | `outputs/` | Result CSVs, reports and figures the app and deck use; [judge Q&A](outputs/judge_qa.md); [deck examples](outputs/deck_examples.md) |
-| `docs/` | Data brief, idea evaluation, team plan |
+| `docs/` | Data brief, idea evaluation, team plan, design audit |
 
 ## Method in plain English
 
