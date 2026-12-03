@@ -1,0 +1,44 @@
+Matplotlib is building the font cache; this may take a moment.
+Held-out scores (1231 regular-season + IST games, 5 folds split by game, each game scored by a model that never saw it):
+  log loss 0.4809   Brier 0.1638   AUC 0.8370
+  without margin x time: log loss 0.4987, Brier 0.1683   (coin flip: log loss 0.6931, Brier 0.2500)
+Calibration (held-out predictions):
+ bin_lo  bin_hi  predicted  actual  possessions
+    0.0     0.1     0.0309  0.0266        32212
+    0.1     0.2     0.1493  0.1642        16780
+    0.2     0.3     0.2520  0.2673        19045
+    0.3     0.4     0.3527  0.3657        25255
+    0.4     0.5     0.4512  0.4505        31890
+    0.5     0.6     0.5494  0.5500        31816
+    0.6     0.7     0.6473  0.6324        25257
+    0.7     0.8     0.7482  0.7314        19013
+    0.8     0.9     0.8506  0.8389        16770
+    0.9     1.0     0.9691  0.9741        32114
+  largest gap between predicted and actual: 0.017
+Play-in + playoff games (never trained on): log loss 0.4995, Brier 0.1666
+
+Leverage (average possession = 1; a scoring possession is worth 2.24 points).
+Mean leverage by score gap (rows) and time (columns):
+              1st half    Q3  Q4 12-6 min  Q4 6-2 min  last 2 min / OT
+margin_start                                                          
+0-2               1.08  1.69         2.45        3.68             6.17
+3-5               1.07  1.54         2.04        2.48             1.85
+6-10              0.98  1.19         1.23        0.93             0.21
+11-20             0.68  0.58         0.35        0.12             0.01
+21+               0.27  0.12         0.03        0.00             0.00
+Leverage percentiles: p10=0.09, p50=0.97, p90=1.66, p99=4.05, max=10.9
+Highest-leverage possessions:
+      date offense defense  period  sec_left_period  margin_start  wp_start  leverage
+2025-10-21     OKC     HOU       6             11.0            -1     0.455    10.921
+2025-10-31     PHI     BOS       4             11.0            -1     0.455    10.921
+2025-10-31     PHI     BOS       4              3.0            -1     0.442    10.921
+2025-11-14     SAS     GSW       4              6.0            -1     0.448    10.921
+2025-11-21     PHX     MIN       4             12.0            -1     0.457    10.921
+Blowout examples (lowest leverage):
+      date offense defense  period  sec_left_period  margin_start  wp_start  leverage
+2025-11-07     WAS     CLE       4             15.0           -37       0.0       0.0
+2025-11-07     CLE     WAS       4              0.0            34       1.0       0.0
+2025-11-07     MIN     UTA       4             20.0            40       1.0       0.0
+Home win probability at tip-off: 0.551  (home teams actually won 0.555)
+
+Wrote wp_start, wp_end, leverage to data/possessions.parquet; outputs/wp_model.json, wp_calibration.csv, wp_grid.csv, figs/wp_calibration.png

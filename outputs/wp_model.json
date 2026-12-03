@@ -1,0 +1,42 @@
+{
+  "features": [
+    "margin",
+    "margin x time_left",
+    "margin x late",
+    "home",
+    "home x time_left",
+    "late"
+  ],
+  "intercept": -0.014374876580828007,
+  "coefficients": {
+    "margin": -0.03453548840641779,
+    "margin x time_left": 0.004115194493401146,
+    "margin x late": 0.11661418790268277,
+    "home": 0.24532748469284305,
+    "home x time_left": -0.04315039635249788,
+    "late": 0.06430781919541746
+  },
+  "eps": 0.01,
+  "leverage_scale": 0.050893150898079595,
+  "score_points": 2.244768602934792,
+  "held_out": {
+    "log_loss": 0.4809,
+    "brier": 0.1638,
+    "auc": 0.837,
+    "possessions": 250152,
+    "games": 1231,
+    "folds": 5
+  },
+  "without_margin_x_time": {
+    "log_loss": 0.4987,
+    "brier": 0.1683,
+    "auc": 0.8297,
+    "possessions": 250152
+  },
+  "playoffs": {
+    "log_loss": 0.4995,
+    "brier": 0.1666,
+    "auc": 0.8359,
+    "possessions": 17833
+  }
+}
