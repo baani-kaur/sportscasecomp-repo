@@ -1,0 +1,71 @@
+1,322 games, 267,985 possessions, 50,602 stint rows, 947 player-role variables x 2 score states
+Ridge penalty, 5-fold cross-validation split by game (lower is better):
+ alpha  cv_error_vs_no_players_pct
+   250                       1.291
+   500                       0.474
+  1000                      -0.118
+  2000                      -0.459
+  4000                      -0.582
+  8000                      -0.555
+ 16000                      -0.445
+ 32000                      -0.308
+ 64000                      -0.189
+Ridge penalty used: 4000
+Unpenalised terms (pp per 100): home +3.01, home leading -2.34, home trailing -3.40
+Split-half reliability (odd vs even games, 500+ group): lead 0.13, trail 0.11, lead and trail combined 0.18, lead minus trail 0.03
+
+Reserves rated: 355 with 150+ bench minutes, 207 with 500+.
+High leverage = leverage >= 1.66 (top 10% of possessions). Median share of bench minutes there: 11.4%
+Among the 500+ group: lead/trail correlation 0.22; range excludes zero on at least one axis for 43 (21%)
+
+Top 10 when leading (500+ bench minutes):
+           player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  hi_lev_share
+ Payton Pritchard  BOS    1147.70         7.95     4.33    12.06          2.09     -2.36      6.39          0.10
+      Alex Caruso  OKC    1376.83         6.87     1.16    12.26          4.33     -0.82      8.96          0.16
+ Tim Hardaway Jr.  DEN    2086.18         5.08    -0.59     9.30          1.99     -3.94      6.82          0.18
+Mitchell Robinson  NYK    1130.40         5.02     0.52     9.62          1.74     -2.38      6.21          0.12
+         Naz Reid  MIN    2276.02         4.96     0.11     8.04          1.41     -3.34      6.32          0.15
+   Jordan Goodwin  PHX    1313.62         4.76     1.20     7.91          2.14     -1.95      6.24          0.15
+   Daniss Jenkins  DET    1030.72         4.64     0.79     8.14         -0.80     -5.32      3.82          0.11
+Ronald Holland II  DET    1471.25         4.47     0.94     8.35         -2.11     -5.55      1.24          0.09
+       Sion James  CHA    1332.22         4.36    -0.81     9.17          0.07     -4.22      4.53          0.11
+    Jordan Miller  LAC    1306.28         4.30     0.02     8.25          0.51     -3.97      5.20          0.12
+Bottom 10 when leading:
+         player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  hi_lev_share
+     Kobe Brown  IND     686.12        -6.81    -9.58    -3.61         -1.67     -6.57      2.61          0.11
+   Jerami Grant  POR     623.88        -5.67    -9.88    -1.33          0.17     -4.35      4.45          0.14
+Jordan Clarkson  NYK    1481.87        -5.18    -9.72    -0.59          3.68     -0.67      7.72          0.11
+  Jarace Walker  IND     747.40        -5.04    -8.10    -2.04         -0.95     -3.97      2.95          0.11
+ Gary Payton II  GSW    1172.43        -4.78    -9.26     0.41          3.09     -2.02      8.22          0.15
+  Naji Marshall  DAL     702.83        -4.62    -7.74    -0.40         -0.46     -3.56      2.56          0.17
+   Sidy Cissoko  POR     801.63        -4.59    -7.39    -1.87          5.80      0.69     10.29          0.13
+ Gary Trent Jr.  MIL     800.35        -4.49    -8.67     0.77         -4.50     -8.27     -0.01          0.12
+   Ben Sheppard  IND     889.15        -4.48    -8.84     0.10          0.48     -3.89      4.87          0.14
+    Josh Minott  BOS     592.45        -4.41    -8.47    -0.76          2.52     -1.38      5.80          0.13
+
+Top 10 when trailing (500+ bench minutes):
+           player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  hi_lev_share
+    Hugo Gonzalez  BOS    1039.68         0.08    -5.62     5.11          6.75      1.97     12.46          0.13
+    Ajay Mitchell  OKC    1127.93        -0.26    -4.13     3.53          6.05      1.41     11.36          0.15
+     Jared McCain  OKC    1271.28         1.20    -4.77     5.72          5.84      1.68     10.06          0.12
+     Sidy Cissoko  POR     801.63        -4.59    -7.39    -1.87          5.80      0.69     10.29          0.13
+Baylor Scheierman  BOS     942.07        -2.03    -5.81     2.53          4.98      0.95      9.13          0.14
+       Josh Green  CHA     925.05        -0.70    -5.18     3.13          4.55     -0.15      8.53          0.08
+    Aaron Holiday  HOU     821.28         1.54    -2.98     5.94          4.50      1.58      8.84          0.12
+       Coby White  CHA     535.57         0.89    -3.20     5.35          4.46     -0.93     10.29          0.11
+     Clint Capela  HOU     870.18         2.36    -1.35     6.13          4.33      0.54      7.92          0.07
+      Alex Caruso  OKC    1376.83         6.87     1.16    12.26          4.33     -0.82      8.96          0.16
+Bottom 10 when trailing:
+          player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  hi_lev_share
+Patrick Williams  CHI    1281.30        -3.34    -7.64     0.67         -5.41     -9.38     -1.69          0.11
+   Corey Kispert  ATL     909.42        -0.28    -4.68     4.05         -5.35     -9.36     -0.82          0.08
+     Luke Kornet  SAS    1059.13        -0.34    -4.15     2.84         -5.02    -10.65      0.35          0.11
+    Rayan Rupert  POR     812.28        -0.80    -4.22     2.15         -5.00     -8.65     -1.10          0.09
+      Will Riley  WAS    1025.97        -1.79    -5.42     1.95         -4.77     -8.03     -1.49          0.09
+  Gary Trent Jr.  MIL     800.35        -4.49    -8.67     0.77         -4.50     -8.27     -0.01          0.12
+Taylor Hendricks  UTA     733.38        -1.17    -4.05     2.29         -4.34     -7.38     -1.03          0.10
+    Gabe Vincent  ATL     800.27         3.82     0.02     6.88         -4.23     -7.36     -1.13          0.06
+       Ben Saraf  BKN     635.15        -1.18    -4.85     1.87         -4.21     -6.99     -1.27          0.11
+ Daeqwon Plowden  SAC     629.67         0.64    -2.55     2.82         -4.04     -8.01     -0.20          0.11
+
+Wrote /Users/krrishkhansili/Desktop/sports/outputs/playoffs/player_ratings.csv and /Users/krrishkhansili/Desktop/sports/outputs/playoffs/ridge_coefs.csv

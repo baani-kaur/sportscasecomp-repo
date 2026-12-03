@@ -1,0 +1,59 @@
+{
+  "alpha": 4000,
+  "cv": [
+    {
+      "alpha": 250,
+      "cv_error_vs_no_players_pct": 1.291
+    },
+    {
+      "alpha": 500,
+      "cv_error_vs_no_players_pct": 0.474
+    },
+    {
+      "alpha": 1000,
+      "cv_error_vs_no_players_pct": -0.1185
+    },
+    {
+      "alpha": 2000,
+      "cv_error_vs_no_players_pct": -0.4586
+    },
+    {
+      "alpha": 4000,
+      "cv_error_vs_no_players_pct": -0.5818
+    },
+    {
+      "alpha": 8000,
+      "cv_error_vs_no_players_pct": -0.5552
+    },
+    {
+      "alpha": 16000,
+      "cv_error_vs_no_players_pct": -0.4447
+    },
+    {
+      "alpha": 32000,
+      "cv_error_vs_no_players_pct": -0.3077
+    },
+    {
+      "alpha": 64000,
+      "cv_error_vs_no_players_pct": -0.1888
+    }
+  ],
+  "n_boot": 200,
+  "games": 1322,
+  "possessions": 267985,
+  "stint_rows": 50602,
+  "hi_lev_threshold": 1.6561359331348915,
+  "hi_lev_pct": 90,
+  "include_playoffs": true,
+  "home_terms": {
+    "home": 3.0055067565891442,
+    "home_leading": -2.342192698813027,
+    "home_trailing": -3.4020596553078994
+  },
+  "split_half": {
+    "lead": 0.12544352109705031,
+    "trail": 0.11016191350205774,
+    "overall": 0.1822339346247132,
+    "lead_minus_trail": 0.02847533317147779
+  }
+}
