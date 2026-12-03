@@ -1,0 +1,7 @@
+1,231 games; 351 reserves with 150+ bench minutes; shrink penalty 4000; median game pace 101.0
+heatmap_cells.csv: 11,801 rows, median 53 possessions per cell (48% of cells under 50)
+matchup_split.csv: 1,053 rows; median possessions by level: {'bench-heavy': 730.0, 'mixed': 1131.0, 'starter-heavy': 474.0}; mean impact by level: {'bench-heavy': 0.11, 'mixed': -0.3, 'starter-heavy': -0.26}
+pace_split.csv: 701 rows; median possessions by level: {'fast': 1161.0, 'slow': 1034.0}; mean impact by level: {'fast': -0.11, 'slow': -0.23}
+synergy.csv: 1,823 rows for 340 reserves (3,051 pairs with 100+ shared minutes)
+game_bench.csv: 13,367 rows; games.csv: 1,231 rows
+Check: largest gap between a reserve's overall rating and the leverage-weighted average of his three matchup splits: 1.58 pp per 100

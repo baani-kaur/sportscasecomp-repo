@@ -1,0 +1,120 @@
+Qualified reserves (500+ bench minutes): 195.  Quadrants: {'Two-Way Closer': 63, 'Situational': 62, 'Comeback Catalyst': 36, 'Lead Protector': 34}
+Underused rule: combined score >= +1.20 (top quarter) and on the floor for < 44.8% of the team's high-leverage time (median), with a range above zero on one axis. Flagged: 11
+
+Eye test. Each quadrant, sorted by combined score:
+
+Two-Way Closer (63): top 10
+          player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
+Payton Pritchard  BOS     916.22         6.93          2.54              0.94       True      False
+     Alex Caruso  OKC    1024.48         4.11          3.89              0.66      False      False
+     Tyler Kolek  NYK     716.32         4.00          3.76              0.37      False      False
+    Clint Capela  HOU     847.87         2.59          5.12              0.14       True       True
+Tim Hardaway Jr.  DEN    1945.53         5.06          2.20              0.73       True      False
+ Jaylin Williams  OKC     989.88         3.92          3.05              0.39      False      False
+   Kevin Huerter  CHI    1174.92         3.72          3.15              0.52      False      False
+  Jordan Goodwin  PHX    1313.62         4.70          2.03              0.64       True      False
+   Hugo Gonzalez  BOS    1020.68         0.22          6.41              0.40       True       True
+    Dylan Harper  SAS    1484.47         3.12          3.06              0.44      False      False
+Two-Way Closer: bottom 10
+            player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
+  Ryan Kalkbrenner  CHA     691.15         0.86          0.50              0.37      False      False
+        Al Horford  GSW     665.20         1.22          0.08              0.54      False      False
+     Thomas Bryant  CLE     708.57         0.29          0.87              0.34      False      False
+Brandin Podziemski  GSW    1029.58         0.11          0.95              0.71      False      False
+         Paul Reed  DET     607.93         0.44          0.59              0.28      False      False
+        Vit Krejci  ATL    1189.83         0.70          0.22              0.52      False      False
+    Karlo Matkovic  NOP     876.13         0.13          0.71              0.29      False      False
+         Adem Bona  PHI     849.42         0.64          0.13              0.46      False      False
+   Nae'Qwan Tomlin  CLE     929.62         0.48          0.24              0.34      False      False
+      Jaxson Hayes  LAL     962.23         0.07          0.34              0.47      False      False
+
+Lead Protector (34): top 10
+           player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
+       Sion James  CHA    1300.55         5.05         -1.09              0.59       True      False
+       Pete Nance  MIL     541.67         3.51         -0.24              0.49      False      False
+   Jamaree Bouyea  PHX     605.05         3.24         -0.73              0.17       True       True
+   Bryce McGowens  NOP     519.25         2.37         -0.06              0.45      False      False
+Ronald Holland II  DET    1413.72         4.05         -1.99              0.40       True      False
+   Andre Drummond  PHI     611.25         2.67         -0.70              0.34      False      False
+ Kenrich Williams  OKC     797.83         3.90         -2.16              0.30       True      False
+  Mohamed Diawara  NYK     508.73         1.96         -0.25              0.17      False      False
+    Landry Shamet  NYK     854.98         1.98         -0.29              0.70      False      False
+   Jonathan Isaac  ORL     524.97         2.55         -1.11              0.20      False      False
+Lead Protector: bottom 10
+           player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
+      Luke Kornet  SAS     790.52         1.20         -2.43              0.44      False      False
+      Mike Conley  MIN     633.30         0.07         -1.44              0.42      False      False
+      Cam Spencer  MEM    1165.25         0.30         -1.70              0.51      False      False
+    Jose Alvarado  NOP    1279.15         1.23         -2.72              0.52      False      False
+       Danny Wolf  BKN     799.58         0.81         -2.37              0.45      False      False
+  Jase Richardson  ORL     589.28         0.57         -2.29              0.18      False      False
+Marvin Bagley III  WAS     895.67         0.16         -1.97              0.47      False      False
+     Anthony Gill  WAS     726.07         0.64         -3.43              0.59       True      False
+  Daeqwon Plowden  SAC     629.67         0.60         -4.00              0.80       True      False
+      Gary Harris  MIL     624.83         0.61         -4.04              0.29       True      False
+
+Comeback Catalyst (36): top 10
+           player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
+Baylor Scheierman  BOS     864.73        -1.09          4.93              0.42       True       True
+       Josh Green  CHA     910.85        -0.91          4.68              0.27       True       True
+     Jordan Walsh  BOS     644.85        -0.02          2.09              0.40      False      False
+   T.J. McConnell  IND     881.77        -1.92          3.54              0.51      False      False
+  Anfernee Simons  BOS    1214.43        -0.11          1.32              0.64      False      False
+     Jaylen Clark  MIN     861.45        -0.14          1.31              0.26      False      False
+     Sidy Cissoko  POR     775.92        -4.63          5.71              0.38       True      False
+   Quentin Grimes  PHI    1568.50        -0.45          1.32              0.76      False      False
+      Jalen Smith  CHI     578.67        -2.32          3.05              0.45      False      False
+     Jock Landale  MEM     792.42        -0.16          0.80              0.45      False      False
+Comeback Catalyst: bottom 10
+                  player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
+          Isaiah Jackson  IND     635.42        -1.90          0.18              0.33      False      False
+         Dennis Schroder  SAC    1181.80        -3.10          1.24              0.66      False      False
+         Jordan Clarkson  NYK    1285.70        -5.80          3.79              0.52       True      False
+             Josh Minott  BOS     592.45        -4.51          2.34              0.48       True      False
+Kentavious Caldwell-Pope  MEM     754.38        -2.62          0.24              0.44      False      False
+            Moussa Cisse  DAL     507.18        -2.54          0.07              0.18      False      False
+           Klay Thompson  DAL    1331.52        -2.98          0.45              0.57      False      False
+             Micah Peavy  NOP     774.27        -2.67          0.13              0.32      False      False
+           Dalton Knecht  LAL     531.50        -2.76          0.07              0.22      False      False
+            Ben Sheppard  IND     889.15        -4.54          0.43              0.49       True      False
+
+Situational (62): top 10
+               player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
+       Nique Clifford  SAC     930.77        -0.04         -0.08              0.47      False      False
+           Keon Ellis  SAC    1184.88        -0.31         -0.82              0.53      False      False
+         Jordan Poole  NOP     673.03        -1.12         -0.33              0.56      False      False
+        Aaron Wiggins  OKC     806.48        -0.83         -0.63              0.42      False      False
+         Cole Anthony  MIL     527.32        -0.56         -1.04              0.44      False      False
+Sandro Mamukelashvili  TOR    1356.53        -0.15         -1.52              0.45      False      False
+           Zeke Nnaji  DEN     519.10        -1.47         -0.20              0.37      False      False
+           Caleb Love  POR     985.78        -0.23         -1.53              0.46      False      False
+         Goga Bitadze  ORL     900.45        -0.21         -1.62              0.31      False      False
+  Dorian Finney-Smith  HOU     594.58        -1.48         -0.37              0.39      False      False
+Situational: bottom 10
+          player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused
+    Rayan Rupert  POR     812.28        -0.82         -5.06              0.26       True      False
+   Corey Kispert  ATL     854.75        -0.27         -5.65              0.46       True      False
+   Jarace Walker  IND     747.40        -5.04         -1.01              0.50       True      False
+  Isaiah Collier  UTA     937.77        -4.03         -2.04              0.70      False      False
+        Tre Mann  CHA     637.13        -4.11         -2.06              0.40       True      False
+     Javon Small  MEM     508.50        -4.10         -2.08              0.35       True      False
+      Will Riley  WAS    1025.97        -1.80         -4.75              0.45       True      False
+      Kobe Brown  IND     686.12        -6.83         -1.68              0.40       True      False
+Patrick Williams  CHI    1281.30        -3.35         -5.42              0.36       True      False
+  Gary Trent Jr.  MIL     800.35        -4.44         -4.51              0.47       True      False
+
+Underused reserves:
+           player team  bench_min  lead_impact  trail_impact  big_moment_share  confident  underused                                                                                                                                                                                                           recommendation
+     Clint Capela  HOU     847.87         2.59          5.12              0.14       True       True                      Underused: on the floor for only 14% of his team's high-leverage minutes, so give him more of them. Use in close games, ahead or behind, against bench units at any pace; strongest down 3-5 in Q3.
+    Hugo Gonzalez  BOS    1020.68         0.22          6.41              0.40       True       True          Underused: on the floor for only 40% of his team's high-leverage minutes, so give him more of them. Use in close games, ahead or behind, against bench units at any pace; strongest down 10+ in Q4 last 6 / OT.
+      Josh Okogie  HOU     584.03         2.38          3.79              0.26       True       True            Underused: on the floor for only 26% of his team's high-leverage minutes, so give him more of them. Use in close games, ahead or behind, against starter-heavy lineups in slow games; strongest up 6-9 in Q2.
+     Jared McCain  PHI    1074.42         0.77          5.32              0.30       True       True                    Underused: on the floor for only 30% of his team's high-leverage minutes, so give him more of them. Use in close games, ahead or behind, against mixed lineups at any pace; strongest down 6-9 in Q2.
+       Luka Garza  BOS     981.88         2.17          3.82              0.41       True       True                    Underused: on the floor for only 41% of his team's high-leverage minutes, so give him more of them. Use in close games, ahead or behind, against bench units in fast games; strongest down 3-5 in Q1.
+  Rasheer Fleming  PHX     637.97         2.06          3.76              0.35       True       True             Underused: on the floor for only 35% of his team's high-leverage minutes, so give him more of them. Use in close games, ahead or behind, against bench units in slow games; strongest within 2 points in Q2.
+    Aaron Holiday  HOU     753.83         1.09          4.44              0.39       True       True Underused: on the floor for only 39% of his team's high-leverage minutes, so give him more of them. Use in close games, ahead or behind, against starter-heavy lineups in slow games; strongest down 10+ in Q4 12-6 min.
+   Daniss Jenkins  DET     815.92         4.48          1.01              0.41       True       True                      Underused: on the floor for only 41% of his team's high-leverage minutes, so give him more of them. Use in close games, ahead or behind, against mixed lineups at any pace; strongest up 10+ in Q3.
+Baylor Scheierman  BOS     864.73        -1.09          4.93              0.42       True       True                              Underused: on the floor for only 42% of his team's high-leverage minutes, so give him more of them. Use when chasing a deficit against bench units in fast games; strongest down 10+ in Q3.
+       Josh Green  CHA     910.85        -0.91          4.68              0.27       True       True                            Underused: on the floor for only 27% of his team's high-leverage minutes, so give him more of them. Use when chasing a deficit against mixed lineups in slow games; strongest down 10+ in Q3.
+   Jamaree Bouyea  PHX     605.05         3.24         -0.73              0.17       True       True                                Underused: on the floor for only 17% of his team's high-leverage minutes, so give him more of them. Use when protecting a lead against bench units in slow games; strongest up 3-5 in Q2.
+
+Deck examples: Payton Pritchard, Sion James, Sidy Cissoko, Clint Capela -> outputs/deck_examples.md

@@ -198,8 +198,14 @@ def main():
     coefs.round(4).to_csv(out / "ridge_coefs.csv", index=False)
 
     # Usage numbers for reserves: minutes, possessions and the share of minutes in high-leverage moments.
+    # hi_lev_share: share of his own bench minutes that were high leverage (tracks how close his team's
+    # games are). big_moment_share: share of his team's high-leverage time, in games he came off the
+    # bench, that he was on the floor for (tracks how much the coach uses him when it matters).
     L = long_table(p, starters)
-    B = L[L["bench"]]
+    B = L[L["bench"]].copy()
+    B["hi_sec"] = B["duration_sec"].where(B["hi_lev"], 0)
+    game_hi_sec = p["duration_sec"].where(p["hi_lev"], 0).groupby(p["game_id"]).sum()
+    available = B.drop_duplicates(["player", "game_id"]).assign(sec=lambda d: d["game_id"].map(game_hi_sec)).groupby("player")["sec"].sum()
     g = B.groupby("player")
     use = pd.DataFrame({
         "team": B.groupby(["player", "team"]).size().reset_index(name="n").sort_values("n").groupby("player")["team"].last(),
@@ -208,7 +214,8 @@ def main():
         "bench_poss": g.size(),
         "lead_poss": B[B["state"] > 0].groupby("player").size(),
         "trail_poss": B[B["state"] < 0].groupby("player").size(),
-        "hi_lev_share": B["duration_sec"].where(B["hi_lev"], 0).groupby(B["player"]).sum() / g["duration_sec"].sum(),
+        "hi_lev_share": g["hi_sec"].sum() / g["duration_sec"].sum(),
+        "big_moment_share": g["hi_sec"].sum() / available.clip(lower=1),
         "avg_leverage": (B["leverage"] * B["duration_sec"]).groupby(B["player"]).sum() / g["duration_sec"].sum(),
     }).fillna({"lead_poss": 0, "trail_poss": 0}).reset_index()
     r = use.merge(coefs[coefs["bench"]].drop(columns="bench"), on="player")
@@ -216,7 +223,7 @@ def main():
     # Sure of the sign on at least one axis: the 95% range excludes zero for lead or for trail.
     r["confident"] = (r["lead_lo"] > 0) | (r["lead_hi"] < 0) | (r["trail_lo"] > 0) | (r["trail_hi"] < 0)
     cols = ["player", "team", "bench_min", "bench_poss", "lead_impact", "lead_lo", "lead_hi", "trail_impact",
-            "trail_lo", "trail_hi", "hi_lev_share", "bench_games", "lead_poss", "trail_poss", "avg_leverage", "confident"]
+            "trail_lo", "trail_hi", "hi_lev_share", "big_moment_share", "bench_games", "lead_poss", "trail_poss", "avg_leverage", "confident"]
     r[cols].round(4).to_csv(out / "player_ratings.csv", index=False)
 
     json.dump({"alpha": alpha, "cv": None if table is None else table.round(4).to_dict("records"),
@@ -235,10 +242,11 @@ def main():
           f"lead and trail combined {rel['overall']:.2f}, lead minus trail {rel['lead_minus_trail']:.2f}")
     print(f"\nReserves rated: {len(r)} with {MIN_BENCH_MIN}+ bench minutes, {len(q)} with 500+.")
     print(f"High leverage = leverage >= {hi_lev:.2f} (top {100 - HI_LEV_PCT}% of possessions). "
-          f"Median share of bench minutes there: {q['hi_lev_share'].median():.1%}")
+          f"Median share of bench minutes there: {q['hi_lev_share'].median():.1%}. "
+          f"Median share of the team's high-leverage time on the floor: {q['big_moment_share'].median():.1%}")
     print(f"Among the 500+ group: lead/trail correlation {q['lead_impact'].corr(q['trail_impact']):.2f}; "
           f"range excludes zero on at least one axis for {q['confident'].sum()} ({q['confident'].mean():.0%})")
-    show = ["player", "team", "bench_min", "lead_impact", "lead_lo", "lead_hi", "trail_impact", "trail_lo", "trail_hi", "hi_lev_share"]
+    show = ["player", "team", "bench_min", "lead_impact", "lead_lo", "lead_hi", "trail_impact", "trail_lo", "trail_hi", "big_moment_share"]
     for col, label in [("lead_impact", "when leading"), ("trail_impact", "when trailing")]:
         print(f"\nTop 10 {label} (500+ bench minutes):")
         print(q.nlargest(10, col)[show].round(2).to_string(index=False))

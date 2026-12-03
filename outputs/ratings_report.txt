@@ -15,57 +15,57 @@ Unpenalised terms (pp per 100): home +4.43, home leading -3.98, home trailing -4
 Split-half reliability (odd vs even games, 500+ group): lead 0.12, trail 0.10, lead and trail combined 0.19, lead minus trail -0.00
 
 Reserves rated: 351 with 150+ bench minutes, 195 with 500+.
-High leverage = leverage >= 1.66 (top 10% of possessions). Median share of bench minutes there: 11.8%
+High leverage = leverage >= 1.66 (top 10% of possessions). Median share of bench minutes there: 11.8%. Median share of the team's high-leverage time on the floor: 44.8%
 Among the 500+ group: lead/trail correlation 0.22; range excludes zero on at least one axis for 47 (24%)
 
 Top 10 when leading (500+ bench minutes):
-           player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  hi_lev_share
- Payton Pritchard  BOS     916.22         6.93     2.02    11.09          2.54     -2.06      6.08          0.08
- Tim Hardaway Jr.  DEN    1945.53         5.06     0.23     9.96          2.20     -3.18      6.14          0.18
-       Sion James  CHA    1300.55         5.05     0.26     9.40         -1.09     -4.90      2.47          0.11
-   Jordan Goodwin  PHX    1313.62         4.70     1.70     7.88          2.03     -2.49      5.30          0.15
-   Daniss Jenkins  DET     815.92         4.48     0.06     7.33          1.01     -3.09      4.60          0.11
-    Jordan Miller  LAC    1291.33         4.18     0.48     7.78          0.27     -4.76      4.51          0.13
-      Alex Caruso  OKC    1024.48         4.11    -0.47     8.73          3.89     -0.43      8.39          0.18
-         Naz Reid  MIN    1952.30         4.07     0.01     7.72          0.30     -4.14      5.28          0.14
-Ronald Holland II  DET    1413.72         4.05     0.47     7.31         -1.99     -4.81      1.51          0.09
-      Tyler Kolek  NYK     716.32         4.00    -1.55     8.72          3.76     -1.06      7.70          0.11
+           player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  big_moment_share
+ Payton Pritchard  BOS     916.22         6.93     2.02    11.09          2.54     -2.06      6.08              0.94
+ Tim Hardaway Jr.  DEN    1945.53         5.06     0.23     9.96          2.20     -3.18      6.14              0.73
+       Sion James  CHA    1300.55         5.05     0.26     9.40         -1.09     -4.90      2.47              0.59
+   Jordan Goodwin  PHX    1313.62         4.70     1.70     7.88          2.03     -2.49      5.30              0.64
+   Daniss Jenkins  DET     815.92         4.48     0.06     7.33          1.01     -3.09      4.60              0.41
+    Jordan Miller  LAC    1291.33         4.18     0.48     7.78          0.27     -4.76      4.51              0.63
+      Alex Caruso  OKC    1024.48         4.11    -0.47     8.73          3.89     -0.43      8.39              0.66
+         Naz Reid  MIN    1952.30         4.07     0.01     7.72          0.30     -4.14      5.28              0.76
+Ronald Holland II  DET    1413.72         4.05     0.47     7.31         -1.99     -4.81      1.51              0.40
+      Tyler Kolek  NYK     716.32         4.00    -1.55     8.72          3.76     -1.06      7.70              0.37
 Bottom 10 when leading:
-          player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  hi_lev_share
-      Kobe Brown  IND     686.12        -6.83   -10.15    -3.17         -1.68     -5.50      2.90          0.11
- Jordan Clarkson  NYK    1285.70        -5.80   -10.43    -1.26          3.79      0.09      7.55          0.12
-   Jarace Walker  IND     747.40        -5.04    -9.09    -1.51         -1.01     -4.35      2.15          0.11
-  Gary Payton II  GSW    1122.25        -4.89    -9.07    -1.06          3.66     -0.32      8.62          0.15
-   Naji Marshall  DAL     702.83        -4.69    -8.20    -0.59         -0.54     -3.31      2.61          0.17
-    Sidy Cissoko  POR     775.92        -4.63    -8.02    -0.79          5.71      1.05     10.85          0.14
-    Ben Sheppard  IND     889.15        -4.54    -8.41    -0.68          0.43     -4.88      5.15          0.14
-     Josh Minott  BOS     592.45        -4.51    -8.38    -0.65          2.34     -1.18      5.44          0.13
-  Gary Trent Jr.  MIL     800.35        -4.44    -9.25     0.35         -4.51     -8.62     -0.88          0.12
-Brice Sensabaugh  UTA    1093.10        -4.27    -8.36    -0.12         -0.98     -5.12      3.42          0.15
+          player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  big_moment_share
+      Kobe Brown  IND     686.12        -6.83   -10.15    -3.17         -1.68     -5.50      2.90              0.40
+ Jordan Clarkson  NYK    1285.70        -5.80   -10.43    -1.26          3.79      0.09      7.55              0.52
+   Jarace Walker  IND     747.40        -5.04    -9.09    -1.51         -1.01     -4.35      2.15              0.50
+  Gary Payton II  GSW    1122.25        -4.89    -9.07    -1.06          3.66     -0.32      8.62              0.41
+   Naji Marshall  DAL     702.83        -4.69    -8.20    -0.59         -0.54     -3.31      2.61              0.65
+    Sidy Cissoko  POR     775.92        -4.63    -8.02    -0.79          5.71      1.05     10.85              0.38
+    Ben Sheppard  IND     889.15        -4.54    -8.41    -0.68          0.43     -4.88      5.15              0.49
+     Josh Minott  BOS     592.45        -4.51    -8.38    -0.65          2.34     -1.18      5.44              0.48
+  Gary Trent Jr.  MIL     800.35        -4.44    -9.25     0.35         -4.51     -8.62     -0.88              0.47
+Brice Sensabaugh  UTA    1093.10        -4.27    -8.36    -0.12         -0.98     -5.12      3.42              0.59
 
 Top 10 when trailing (500+ bench minutes):
-           player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  hi_lev_share
-    Hugo Gonzalez  BOS    1020.68         0.22    -5.26     5.77          6.41      1.90     11.14          0.13
-     Sidy Cissoko  POR     775.92        -4.63    -8.02    -0.79          5.71      1.05     10.85          0.14
-     Jared McCain  PHI    1074.42         0.77    -3.75     5.43          5.32      1.82      8.98          0.13
-    Ajay Mitchell  OKC    1014.62         0.08    -3.66     3.62          5.20      1.07      9.60          0.15
-     Clint Capela  HOU     847.87         2.59    -1.46     6.91          5.12      1.09      8.57          0.08
-Baylor Scheierman  BOS     864.73        -1.09    -5.35     2.79          4.93      0.83      9.23          0.14
-     Jake LaRavia  LAL     790.38         0.01    -5.56     5.21          4.88      0.38      9.10          0.15
-       Josh Green  CHA     910.85        -0.91    -5.75     4.13          4.68      0.54      8.70          0.08
-    Aaron Holiday  HOU     753.83         1.09    -3.55     5.24          4.44      0.50      8.20          0.13
-      Alex Caruso  OKC    1024.48         4.11    -0.47     8.73          3.89     -0.43      8.39          0.18
+           player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  big_moment_share
+    Hugo Gonzalez  BOS    1020.68         0.22    -5.26     5.77          6.41      1.90     11.14              0.40
+     Sidy Cissoko  POR     775.92        -4.63    -8.02    -0.79          5.71      1.05     10.85              0.38
+     Jared McCain  PHI    1074.42         0.77    -3.75     5.43          5.32      1.82      8.98              0.30
+    Ajay Mitchell  OKC    1014.62         0.08    -3.66     3.62          5.20      1.07      9.60              0.65
+     Clint Capela  HOU     847.87         2.59    -1.46     6.91          5.12      1.09      8.57              0.14
+Baylor Scheierman  BOS     864.73        -1.09    -5.35     2.79          4.93      0.83      9.23              0.42
+     Jake LaRavia  LAL     790.38         0.01    -5.56     5.21          4.88      0.38      9.10              0.54
+       Josh Green  CHA     910.85        -0.91    -5.75     4.13          4.68      0.54      8.70              0.27
+    Aaron Holiday  HOU     753.83         1.09    -3.55     5.24          4.44      0.50      8.20              0.39
+      Alex Caruso  OKC    1024.48         4.11    -0.47     8.73          3.89     -0.43      8.39              0.66
 Bottom 10 when trailing:
-          player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  hi_lev_share
-   Corey Kispert  ATL     854.75        -0.27    -4.83     3.29         -5.65     -9.34     -1.41          0.09
-Patrick Williams  CHI    1281.30        -3.35    -7.70     0.91         -5.42     -9.20     -1.08          0.11
-    Rayan Rupert  POR     812.28        -0.82    -3.56     2.53         -5.06     -8.82     -1.08          0.09
-      Will Riley  WAS    1025.97        -1.80    -4.22     2.06         -4.75     -7.98     -0.71          0.09
-  Gary Trent Jr.  MIL     800.35        -4.44    -9.25     0.35         -4.51     -8.62     -0.88          0.12
-Taylor Hendricks  UTA     733.38        -1.09    -4.48     2.20         -4.31     -7.65     -1.06          0.10
-       Ben Saraf  BKN     635.15        -1.20    -4.87     1.93         -4.27     -7.17     -1.21          0.11
-     Gary Harris  MIL     624.83         0.61    -3.38     4.81         -4.04     -6.88     -0.23          0.09
- Daeqwon Plowden  SAC     629.67         0.60    -1.99     3.24         -4.00     -7.41     -0.11          0.11
-    Caleb Martin  DAL     547.28        -0.62    -3.18     2.38         -3.91     -6.94     -1.22          0.10
+          player team  bench_min  lead_impact  lead_lo  lead_hi  trail_impact  trail_lo  trail_hi  big_moment_share
+   Corey Kispert  ATL     854.75        -0.27    -4.83     3.29         -5.65     -9.34     -1.41              0.46
+Patrick Williams  CHI    1281.30        -3.35    -7.70     0.91         -5.42     -9.20     -1.08              0.36
+    Rayan Rupert  POR     812.28        -0.82    -3.56     2.53         -5.06     -8.82     -1.08              0.26
+      Will Riley  WAS    1025.97        -1.80    -4.22     2.06         -4.75     -7.98     -0.71              0.45
+  Gary Trent Jr.  MIL     800.35        -4.44    -9.25     0.35         -4.51     -8.62     -0.88              0.47
+Taylor Hendricks  UTA     733.38        -1.09    -4.48     2.20         -4.31     -7.65     -1.06              0.37
+       Ben Saraf  BKN     635.15        -1.20    -4.87     1.93         -4.27     -7.17     -1.21              0.53
+     Gary Harris  MIL     624.83         0.61    -3.38     4.81         -4.04     -6.88     -0.23              0.29
+ Daeqwon Plowden  SAC     629.67         0.60    -1.99     3.24         -4.00     -7.41     -0.11              0.80
+    Caleb Martin  DAL     547.28        -0.62    -3.18     2.38         -3.91     -6.94     -1.22              0.20
 
 Wrote /Users/krrishkhansili/Desktop/sports/outputs/player_ratings.csv and /Users/krrishkhansili/Desktop/sports/outputs/ridge_coefs.csv
